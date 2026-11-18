@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ทำ QR ใส่กล่อง</title>
+<!--
+  เครื่องมือสร้างการ์ด QR สำหรับพิมพ์ใส่กล่องของขวัญ
+  วิธีใช้: ดับเบิลคลิกเปิดไฟล์นี้ใน Chrome/Edge → วางลิงก์เว็บ → กด "บันทึก PNG" → เอาไปพิมพ์
+  (โฟลเดอร์ _tools ขึ้นต้นด้วย _ GitHub Pages จะไม่เอาขึ้นเว็บ)
+-->
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<style>
+  body { margin: 0; padding: 24px 16px; font-family: 'Mali', sans-serif; background: #eaf6ff; color: #23476b; }
+  .wrap { max-width: 640px; margin: 0 auto; }
+  h1 { margin: 0 0 12px; font-size: 26px; }
+  label { display: block; margin: 12px 0 4px; font-size: 15px; }
+  input { width: 100%; box-sizing: border-box; padding: 12px; font: inherit; font-size: 16px; border: 2px solid #a9d2f2; border-radius: 12px; }
+  .row { display: flex; gap: 10px; margin: 14px 0; flex-wrap: wrap; }
+  button { padding: 12px 22px; font: inherit; font-size: 16px; color: #fff; border: none; border-radius: 999px; background: #3d84bf; cursor: pointer; }
+  canvas { display: block; width: 100%; max-width: 420px; margin: 10px auto; border-radius: 18px; box-shadow: 0 8px 24px rgba(61,132,191,.3); }
+  .note { font-size: 14px; color: #5b7c9c; line-height: 1.6; }
+  .warn { color: #b0416c; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>❄️ ทำการ์ด QR ใส่กล่อง</h1>
+  <label for="url">ลิงก์เว็บเกม (ห้ามใส่ ?test=...)</label>
+  <input id="url" placeholder="https://ชื่อผู้ใช้.github.io/ชื่อ-repo/">
+  <label for="line">ข้อความบนการ์ด</label>
+  <input id="line" value="สแกนเลย ❄️">
+  <div class="row">
+    <button id="make">สร้าง QR</button>
+    <button id="save">บันทึก PNG</button>
+  </div>
+  <p id="msg" class="note"></p>
+  <canvas id="card" width="1200" height="1500"></canvas>
+  <p class="note">พิมพ์ขนาดประมาณ 8×10 ซม. ขึ้นไป แล้วลองสแกนด้วยกล้อง iPhone ก่อนใส่กล่องทุกครั้ง</p>
+</div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const canvas = $('card');
+const ctx = canvas.getContext('2d');
+const W = canvas.width, H = canvas.height;
+
+function snowflake(x, y, r, color, w) {
+  ctx.save(); ctx.translate(x, y); ctx.strokeStyle = color; ctx.lineWidth = w; ctx.lineCap = 'round';
+  for (let i = 0; i < 6; i++) {
+    ctx.beginPath();
+    ctx.moveTo(0, 0); ctx.lineTo(0, -r);
+    ctx.moveTo(0, -r * .6); ctx.lineTo(-r * .25, -r * .85);
+    ctx.moveTo(0, -r * .6); ctx.lineTo(r * .25, -r * .85);
+    ctx.stroke(); ctx.rotate(Math.PI / 3);
+  }
+  ctx.restore();
+}
+
+function draw() {
+  const url = $('url').value.trim();
+  $('msg').className = 'note';
+  if (/[?&]test=/.test(url)) {
+    $('msg').textContent = '⚠️ ลิงก์นี้มี ?test= อยู่ ห้ามใช้ทำ QR นะ เดี๋ยวปลดล็อกก่อนวันจริง!';
+    $('msg').className = 'note warn';
+    return false;
+  }
+  if (!/^https:\/\//.test(url)) {
+    $('msg').textContent = 'ลิงก์ต้องขึ้นต้นด้วย https:// (กล้องใช้ไม่ได้ถ้าไม่ใช่ https)';
+    $('msg').className = 'note warn';
+    return false;
+  }
+
+  // พื้นหลังไล่สีน้ำแข็ง
+  const g = ctx.createLinearGradient(0, 0, 0, H);
+  g.addColorStop(0, '#f2f9ff'); g.addColorStop(1, '#a9d2f2');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  snowflake(150, 160, 70, 'rgba(255,255,255,.9)', 10);
+  snowflake(1060, 1340, 80, 'rgba(255,255,255,.9)', 10);
+  snowflake(1070, 170, 40, 'rgba(255,255,255,.8)', 7);
+  snowflake(130, 1360, 40, 'rgba(255,255,255,.8)', 7);
+
+  // ชื่อ
+  ctx.textAlign = 'center';
+  ctx.font = "700 150px Mali, sans-serif";
+  ctx.lineWidth = 16; ctx.strokeStyle = '#fff'; ctx.lineJoin = 'round';
+  ctx.strokeText('Winter', W / 2, 250);
+  ctx.fillStyle = '#2f6fa8'; ctx.fillText('Winter', W / 2, 250);
+
+  // QR บนการ์ดขาว (ขอบขาวรอบ QR สำคัญมาก ไม่งั้นสแกนยาก)
+  const qr = qrcode(0, 'M');
+  qr.addData(url); qr.make();
+  const n = qr.getModuleCount();
+  const size = 760, cell = Math.floor(size / n), qs = cell * n;
+  const bx = (W - qs) / 2, by = 360;
+  ctx.fillStyle = '#fff';
+  ctx.shadowColor = 'rgba(35,71,107,.25)'; ctx.shadowBlur = 30; ctx.shadowOffsetY = 10;
+  ctx.beginPath(); ctx.roundRect(bx - 50, by - 50, qs + 100, qs + 100, 36); ctx.fill();
+  ctx.shadowColor = 'transparent';
+  ctx.fillStyle = '#1d3d5c';
+  for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) {
+    if (qr.isDark(r, c)) ctx.fillRect(bx + c * cell, by + r * cell, cell, cell);
+  }
+
+  // ข้อความใต้ QR
+  ctx.fillStyle = '#23476b';
+  ctx.font = "700 72px Mali, sans-serif";
+  ctx.fillText($('line').value, W / 2, by + qs + 170);
+  ctx.font = "600 44px Mali, sans-serif";
+  ctx.fillStyle = '#3d84bf';
+  ctx.fillText('— 29.12.2026 —', W / 2, by + qs + 245);
+
+  $('msg').textContent = '✓ สร้างแล้ว ลองสแกนจากจอด้วย iPhone ดูก่อนพิมพ์';
+  return true;
+}
+
+$('make').addEventListener('click', () => document.fonts.ready.then(draw));
+$('save').addEventListener('click', async () => {
+  await document.fonts.ready;
+  if (!draw()) return;
+  const a = document.createElement('a');
+  a.download = 'winter-qr.png';
+  a.href = canvas.toDataURL('image/png');
+  a.click();
+});
+</script>
+</body>
+</html>

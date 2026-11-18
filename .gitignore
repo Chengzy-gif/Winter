@@ -1,0 +1,13 @@
+# ไฟล์ที่ไม่ควรขึ้น GitHub (repo เป็นสาธารณะ ใครก็เปิดดูได้)
+
+# prompt / คู่มือ มีเนื้อเรื่องตอนจบทั้งหมด → ห้ามขึ้น เดี๋ยวสปอยล์
+prompt-winter-birthday-en.md
+DEPLOY-คู่มือ.md
+
+# ไฟล์ตั้งค่าของ Claude Code ที่ใช้ทดสอบในเครื่อง
+.claude/
+
+# ไฟล์ขยะของระบบ
+.DS_Store
+Thumbs.db
+desktop.ini

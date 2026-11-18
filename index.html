@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <!-- viewport-fit=cover ให้ใช้พื้นที่เต็มจอบน iPhone ที่มีรอยบาก -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#dcefff">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Winter">
+  <!-- กันไม่ให้ Safari แปลงตัวเลขนับถอยหลังเป็นลิงก์เบอร์โทร -->
+  <meta name="format-detection" content="telephone=no">
+  <title>Winter ❄️</title>
+
+  <!-- PWA: เพิ่มไปยังหน้าจอโฮมได้ เปิดแบบเต็มจอ -->
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" href="icons/icon-192.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- หิมะตก (วาดด้วย canvas ใน js/snow.js) -->
+  <canvas id="snow" aria-hidden="true"></canvas>
+
+  <main id="app">
+
+    <!-- ========== หน้าโหลด: กำลังเช็กเวลาจากอินเทอร์เน็ต ========== -->
+    <section id="screen-loading" class="screen is-active">
+      <div class="card">
+        <div class="crystal spin" aria-hidden="true"></div>
+        <p class="sub">กำลังเช็กเวลาจากอินเทอร์เน็ต...</p>
+      </div>
+    </section>
+
+    <!-- ========== หน้าออฟไลน์: ดึงเวลาไม่ได้ → ล็อกไว้ก่อน ========== -->
+    <section id="screen-offline" class="screen">
+      <div class="card">
+        <div class="crystal" aria-hidden="true"></div>
+        <h1>อินเทอร์เน็ตหายไปไหน 🥶</h1>
+        <p class="sub">เกมนี้ต้องเช็กเวลาจริงจากอินเทอร์เน็ตก่อนนะ<br>ต่อ Wi-Fi หรือเน็ตมือถือแล้วกดลองใหม่ได้เลย</p>
+        <button id="btn-retry" class="btn">ลองใหม่อีกครั้ง</button>
+      </div>
+    </section>
+
+    <!-- ========== โหมด 1: หน้าล็อก + นับถอยหลัง ========== -->
+    <section id="screen-lock" class="screen">
+      <div class="card">
+        <div class="crystal" aria-hidden="true"></div>
+        <h1 id="tease-title">จับได้แล้วน้า 😏</h1>
+        <p id="tease-text" class="sub">แอบมาก่อนเวลา... กลับมาวันที่ 29 นะ</p>
+
+        <!-- ข้อความพิเศษถ้าจับได้ว่าแอบเปลี่ยนเวลาเครื่อง -->
+        <p id="clock-cheat" class="cheat" hidden>แอบเลื่อนวันที่ในเครื่องหรอ? 🙃 ไม่ได้ผลหรอกน้า เวลาเช็กจากเน็ตจ้า</p>
+
+        <div class="countdown" aria-live="polite">
+          <div class="cd-cell"><span id="cd-d">--</span><small>วัน</small></div>
+          <div class="cd-cell"><span id="cd-h">--</span><small>ชั่วโมง</small></div>
+          <div class="cd-cell"><span id="cd-m">--</span><small>นาที</small></div>
+          <div class="cd-cell"><span id="cd-s">--</span><small>วินาที</small></div>
+        </div>
+
+        <p class="note">ระหว่างนี้... ห้ามแกะซองจดหมายในกล่องนะ ✉️🔒</p>
+        <p class="visit" id="visit-count"></p>
+        <!-- คำแนะนำให้เพิ่มลงหน้าจอโฮม (โชว์เฉพาะตอนเปิดใน Safari) -->
+        <p id="a2hs-tip" class="a2hs-tip" hidden>💡 กดปุ่มแชร์ <span class="share-ic">⬆</span> แล้วเลือก "เพิ่มไปยังหน้าจอโฮม" จะได้เปิดง่ายๆ ในวันจริงนะ</p>
+      </div>
+    </section>
+
+    <!-- ========== หน้าต้อนรับวันเกิด (เห็นครั้งแรกที่ปลดล็อก) ========== -->
+    <section id="screen-welcome" class="screen">
+      <div class="card welcome-card">
+        <div class="cake" aria-hidden="true">
+          <span class="flame"></span>
+          <div class="crystal big"></div>
+        </div>
+        <h1 class="welcome-title">สุขสันต์วันเกิดนะ<br><span class="name-glow">Winter</span> 🎂</h1>
+        <p class="sub">ประตูน้ำแข็งเปิดแล้ว! ❄️<br>วันนี้มีภารกิจถ่ายรูป 7 อย่างรออยู่<br>ทำครบแล้วจะรู้ว่าซองในกล่องมีไว้ทำไม 😏</p>
+        <button id="welcome-start" class="btn big">เริ่มเลย! ✨</button>
+      </div>
+    </section>
+
+    <!-- ========== โหมด 2: หน้ารวมเควส ========== -->
+    <section id="screen-game" class="screen">
+      <div class="card">
+        <h1>เควสของ Winter ❄️</h1>
+        <p class="sub">ทำครบ 7 เควส แล้วจะได้ของขวัญชิ้นพิเศษ 🎁</p>
+        <div class="progress"><div id="progress-fill"></div></div>
+        <p id="progress-text" class="progress-text"></p>
+        <ol id="quest-list" class="quest-list"></ol>
+        <p id="list-msg" class="list-msg"></p>
+        <button id="to-album" class="btn big" hidden>📸 ดูอัลบั้ม</button>
+      </div>
+    </section>
+
+    <!-- ========== หน้าเควสเดี่ยว ========== -->
+    <section id="screen-quest" class="screen">
+      <div class="card">
+        <button id="quest-back" class="back" aria-label="กลับ">‹ กลับ</button>
+        <div id="quest-icon" class="quest-icon"></div>
+        <p id="quest-num" class="quest-num"></p>
+        <h1 id="quest-title"></h1>
+        <p id="quest-text" class="sub"></p>
+
+        <!-- รูปที่ถ่ายไว้ (ถ้ามี) -->
+        <img id="quest-photo" class="quest-photo" alt="" hidden>
+
+        <!-- ผลการตรวจ -->
+        <p id="quest-result" class="quest-result" hidden></p>
+        <p id="quest-hint" class="quest-hint" hidden></p>
+
+        <div class="quest-actions">
+          <button id="quest-shoot" class="btn big">📸 ถ่ายเลย</button>
+          <button id="quest-next" class="btn big" hidden>เควสต่อไป ›</button>
+          <button id="quest-skip" class="btn ghost" hidden>ข้ามเควสนี้ไปก่อน</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== อัลบั้มรูป (ครบ 7 เควสแล้ว) ========== -->
+    <section id="screen-album" class="screen">
+      <div class="card">
+        <h1>อัลบั้มของ Winter 📸</h1>
+        <p class="sub">ครบ 7 เควสแล้ว! นี่คือของที่ระลึกจากวันนี้</p>
+
+        <div class="album-frame">
+          <p id="album-loading" class="album-loading">กำลังแช่แข็งรูปให้อยู่... ❄️</p>
+          <!-- กดค้างที่รูปนี้บน iPhone → "เพิ่มไปยังรูปภาพ" ได้ -->
+          <img id="album-img" class="album-img" alt="อัลบั้มรูป Winter" hidden>
+        </div>
+
+        <p id="album-tip" class="album-tip">หรือกดค้างที่รูป แล้วเลือก "เพิ่มไปยังรูปภาพ" ก็ได้นะ</p>
+        <div class="quest-actions">
+          <button id="album-save" class="btn big">💾 บันทึกรูปลงเครื่อง</button>
+          <button id="album-next" class="btn ghost">ไปต่อ ›</button>
+          <button id="album-back" class="link-btn">ดูเควสทั้งหมด</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== ตอนจบ: ชนะเกม + ซองจดหมาย ========== -->
+    <section id="screen-end" class="screen">
+      <div class="card end-card">
+        <!-- มงกุฎน้ำแข็ง (วาดด้วย SVG เอง) -->
+        <svg class="crown" viewBox="0 0 120 80" aria-hidden="true">
+          <defs>
+            <linearGradient id="crownG" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#ffffff"/>
+              <stop offset="1" stop-color="#7fbde8"/>
+            </linearGradient>
+          </defs>
+          <path d="M10 70 L16 22 L38 46 L60 8 L82 46 L104 22 L110 70 Z" fill="url(#crownG)" stroke="#3d84bf" stroke-width="3" stroke-linejoin="round"/>
+          <rect x="10" y="64" width="100" height="10" rx="4" fill="#dfe8f1" stroke="#3d84bf" stroke-width="3"/>
+          <circle cx="60" cy="8" r="5" fill="#ff8fb8"/>
+          <circle cx="16" cy="22" r="4" fill="#ffffff" stroke="#3d84bf" stroke-width="2"/>
+          <circle cx="104" cy="22" r="4" fill="#ffffff" stroke="#3d84bf" stroke-width="2"/>
+          <path d="M60 40 l4 8 l-4 8 l-4 -8 Z" fill="#7fbde8"/>
+        </svg>
+
+        <h1 class="end-title">Winter ชนะเกมแล้ว 🎉</h1>
+        <p class="sub end-sub">ผ่านครบทั้ง 7 เควส เก่งที่สุดในโลกเลย</p>
+
+        <!-- ซองจดหมาย: แตะเพื่อเปิด -->
+        <button id="envelope" class="envelope" aria-label="แตะเพื่อเปิดซอง">
+          <span class="env-back"></span>
+          <span class="letter">
+            <b>ภารกิจสุดท้าย ✉️</b>
+            ไปแกะซองจดหมายในกล่อง<br>ได้แล้วนะ!
+          </span>
+          <span class="env-front"></span>
+          <span class="env-flap"></span>
+          <span class="env-seal">❄</span>
+        </button>
+        <p id="env-tap" class="env-tap">แตะที่ซองเลย 👆</p>
+
+        <!-- ข้อความหลังเปิดซอง -->
+        <div id="end-message" class="end-message" hidden>
+          <p class="end-big">ตอนนี้แกะซองจดหมายในกล่องได้แล้ว 💌</p>
+          <p class="sub">ในซองมีของวิเศษซ่อนอยู่...<br>คนที่ให้กล่องนี้จะทำตาม<b>คำขอของ Winter 1 ข้อ</b> ✨<br>คิดดีๆ ก่อนขอนะ 😏</p>
+          <p class="end-hbd">สุขสันต์วันเกิดนะ Winter ❄️💙</p>
+        </div>
+
+        <button id="end-back" class="link-btn">กลับไปดูอัลบั้ม</button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========== หน้ากล้องเต็มจอ (ใช้ร่วมกันทุกเควส) ========== -->
+  <div id="camera" class="camera" hidden>
+    <!-- playsinline + muted จำเป็นมากบน iPhone ไม่งั้นวิดีโอจะเด้งเต็มจอ/ไม่เล่น -->
+    <video id="cam-video" playsinline muted autoplay></video>
+    <img id="cam-preview" alt="รูปที่ถ่าย" hidden>
+
+    <div class="cam-top">
+      <button id="cam-close" class="cam-round" aria-label="ปิด">✕</button>
+      <p id="cam-title"></p>
+    </div>
+
+    <p id="cam-msg" class="cam-msg" hidden></p>
+
+    <!-- แถบปุ่มตอนกล้องเปิดอยู่ -->
+    <div id="cam-bar" class="cam-bar">
+      <button id="cam-library" class="cam-round" aria-label="เลือกจากอัลบั้ม">🖼️</button>
+      <button id="cam-shutter" class="shutter" aria-label="ถ่ายรูป"></button>
+      <button id="cam-flip" class="cam-round" aria-label="สลับกล้อง">🔄</button>
+    </div>
+
+    <!-- ทางสำรองเมื่อเปิดกล้องสดไม่ได้ -->
+    <div id="cam-fallback" class="cam-actions" hidden>
+      <button id="cam-syscam" class="btn">📷 เปิดกล้องถ่ายรูป</button>
+      <button id="cam-syslib" class="btn ghost">🖼️ เลือกจากอัลบั้ม</button>
+    </div>
+
+    <!-- ยืนยันรูป -->
+    <div id="cam-confirm" class="cam-actions row" hidden>
+      <button id="cam-retake" class="btn ghost">ถ่ายใหม่</button>
+      <button id="cam-ok" class="btn">ใช้รูปนี้ ✨</button>
+    </div>
+  </div>
+
+  <!-- input ไฟล์ซ่อนไว้ (ทางสำรองของ iOS) -->
+  <input type="file" id="file-camera" accept="image/*" capture="environment" hidden>
+  <input type="file" id="file-library" accept="image/*" hidden>
+
+  <!-- ป้ายเล็กๆ บอกว่ากำลังอยู่ในโหมดทดสอบ (เฉพาะเจ้าของเกมเห็น) -->
+  <div id="test-badge" hidden>TEST MODE</div>
+
+  <!-- ปุ่มเปิด/ปิดเสียง -->
+  <button id="sound-toggle" class="sound-toggle" aria-label="ปิดเสียง">🔊</button>
+
+  <script src="js/config.js"></script>
+  <script src="js/time.js"></script>
+  <script src="js/snow.js"></script>
+  <script src="js/sound.js"></script>
+  <script src="js/db.js"></script>
+  <script src="js/camera.js"></script>
+  <script src="js/quests.js"></script>
+  <script src="js/verify.js"></script>
+  <script src="js/album.js"></script>
+  <script src="js/ending.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
