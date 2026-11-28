@@ -105,7 +105,7 @@ const Album = (() => {
 
   // ---------- พื้นหลัง ----------
   function drawBackground(ctx) {
-    ctx.fillStyle = '#e4f1fb';
+    ctx.fillStyle = '#d9ecf9';
     ctx.fillRect(0, 0, W, H);
 
     // ลายตารางสมุด
@@ -117,9 +117,10 @@ const Album = (() => {
     // เศษกระดาษฉีกซ้อนกัน
     const rnd = seeded(2912);
     const scraps = [
-      [-60, 330, 520, 260, '#bcdcf3', -0.08], [620, 360, 520, 240, '#d6dde5', 0.06],
-      [-40, 1080, 460, 300, '#f6c3d4', 0.05], [640, 1020, 500, 280, '#cfe5f6', -0.05],
-      [120, 1720, 900, 260, '#bcdcf3', 0.03], [-80, -40, 600, 230, '#ffffff', -0.04],
+      [-60, 330, 520, 260, '#7cc7e8', -0.08], [620, 360, 520, 240, '#7fdcb4', 0.06],
+      [-40, 1080, 460, 300, '#f59ab8', 0.05], [640, 1020, 500, 280, '#c9de3c', -0.05],
+      [120, 1720, 900, 260, '#3d63a8', 0.03], [-80, -40, 600, 230, '#fff6dc', -0.04],
+      [700, 640, 420, 200, '#fff6dc', 0.07], [-60, 1400, 380, 220, '#7fdcb4', -0.06],
     ];
     for (const [x, y, w, h, c, a] of scraps) {
       ctx.save();
@@ -145,8 +146,8 @@ const Album = (() => {
   // ---------- หัวภาพ: Winter ตัวอักษรตัดแปะ + วันที่ ----------
   function drawHeader(ctx) {
     const papers = [
-      ['#3d63a8', '#ffffff', CUT], ['#ffffff', INK, HEAD], ['#f6c3d4', INK, CUT],
-      ['#bcdcf3', INK, HEAD], ['#d6e45a', INK, CUT], ['#26406a', '#bcdcf3', HEAD],
+      ['#3d63a8', '#ffffff', CUT], ['#ffffff', INK, HEAD], ['#f59ab8', INK, CUT],
+      ['#7fdcb4', INK, HEAD], ['#c9de3c', INK, CUT], ['#26406a', '#bcdcf3', HEAD],
     ];
     const rnd = seeded(77);
     const letters = 'Winter'.split('');
@@ -321,6 +322,10 @@ const Album = (() => {
     await drawSticker(ctx, 'egg', 545, 1175, 110, -0.2);
     await drawSticker(ctx, 'star', 545, 805, 100, 0.25);
     await drawSticker(ctx, 'bunny', 1000, 1870, 150, 0.12);
+    await drawSticker(ctx, 'soda', 1000, 980, 120, 0.16);
+    await drawSticker(ctx, 'cherry', 70, 1560, 100, -0.2);
+    await drawSticker(ctx, 'heart', 60, 820, 90, -0.25);
+    await drawSticker(ctx, 'sparkle', 545, 1530, 70, 0);
 
     return new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));
   }

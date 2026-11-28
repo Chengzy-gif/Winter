@@ -13,14 +13,16 @@
 
 /* ---------- สีและฟอนต์ทั้งหมด แก้ที่นี่ที่เดียว ---------- */
 :root {
-  --ice: #e4f1fb;        /* กระดาษพื้นสีฟ้าน้ำแข็ง */
+  --ice: #d9ecf9;        /* กระดาษพื้นสีฟ้าน้ำแข็ง */
   --frost: #bcdcf3;      /* เศษกระดาษฟ้า */
   --winter: #3d63a8;     /* กระดาษแข็งน้ำเงินหน้าหนาว */
   --winter-deep: #253f6e;
   --silver: #d6dde5;     /* กระดาษเงิน */
   --cream: #fdfbf5;      /* กระดาษโน้ต */
-  --rose: #f6c3d4;       /* ชมพูกระดาษ */
-  --lime: #d6e45a;       /* เหลืองมะนาว ใช้เป็นจุดเล็กๆ */
+  --rose: #f59ab8;       /* ชมพูเชอร์รี่ */
+  --lime: #c9de3c;       /* เขียวมะนาว */
+  --mint: #7fdcb4;       /* เขียวมินต์ครีมโซดา */
+  --cherry: #f05a77;     /* แดงเชอร์รี่ ใช้เป็นจุดเล็กๆ */
   --ink: #26406a;        /* ตัวหนังสือหลัก */
   --ink-soft: #4d6386;   /* ตัวหนังสือรอง */
   --alert: #b8406e;      /* ข้อความแซว/เตือน */
@@ -76,6 +78,12 @@ body {
   background-image: var(--grain);
   background-size: 160px;
 }
+.scrap.dots {
+  background-image: radial-gradient(circle, #ffffffb3 3px, transparent 3.6px), var(--grain);
+  background-size: 18px 18px, 160px;
+}
+.bg-stk { position: absolute; filter: drop-shadow(0 3px 4px #1a2d4433); }
+.bg-stk svg { display: block; width: 100%; height: auto; overflow: visible; }
 .bg-flake { position: absolute; filter: drop-shadow(0 3px 4px #1a2d4430); }
 .bg-flake svg { display: block; width: 100%; height: auto; }
 
@@ -138,6 +146,12 @@ h1 { font: 600 calc(7.6 * var(--u)) / 1.25 var(--f-head); color: var(--ink); tex
 .lift { filter: drop-shadow(0 calc(.8 * var(--u)) calc(1 * var(--u)) #1a2d4440); }
 .stk svg, .burst svg, [data-flake] svg { display: block; width: 100%; height: auto; overflow: visible; }
 .stk, .stamp, .gift-tag, .pinned, .talk-bubble, .strip { transform: rotate(var(--r, 0deg)); }
+
+/* สติกเกอร์ที่วางตำแหน่งเอง (กำหนด left/top/width ใน HTML) */
+.at { position: absolute; z-index: 4; pointer-events: none; }
+.at.over { z-index: 6; }
+.list-wrap { position: relative; }
+.head-stk.small { width: calc(13 * var(--u)); }
 
 .deco-row {
   position: relative;
@@ -778,3 +792,15 @@ body.cam-open .sound-toggle { display: none; }
   .card.wide { max-width: 640px; }
   .quest-list { grid-template-columns: repeat(3, 1fr); }
 }
+
+/* ข้อความที่วางบนพื้นตรงๆ → รองด้วยแถบกระดาษขาว อ่านง่ายแม้อยู่บนเศษกระดาษสีเข้ม */
+.card > .sub, .env-tap, .album-tip, .link-btn {
+  width: fit-content;
+  max-width: 100%;
+  padding: calc(1.6 * var(--u)) calc(3.4 * var(--u));
+  background: #fffffff2 var(--grain);
+  background-size: 160px;
+  box-shadow: 0 2px 6px #1a2d4422;
+}
+.card > .sub { transform: rotate(-.6deg); }
+.link-btn { transform: rotate(.8deg); }

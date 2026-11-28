@@ -18,6 +18,8 @@
     canvas.width = W * dpr;
     canvas.height = H * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    // เปลี่ยนขนาด canvas แล้วสีจะรีเซ็ตเป็นดำ (เช่น ตอนหมุนจอ) → ตั้งสีใหม่ทุกครั้ง
+    ctx.fillStyle = '#9fc4e6'; // ฟ้าอ่อน ให้เห็นบนพื้นกระดาษสีอ่อน
   }
 
   function makeFlake(randomY) {
@@ -48,7 +50,6 @@
 
   resize();
   window.addEventListener('resize', resize);
-  ctx.fillStyle = '#9fc4e6'; // ฟ้าอ่อน ให้เห็นบนพื้นกระดาษสีอ่อน
   flakes = Array.from({ length: COUNT }, () => makeFlake(true));
   requestAnimationFrame(tick);
 })();

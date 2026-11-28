@@ -76,7 +76,45 @@ const Collage = (() => {
     return p.join(' ');
   })();
 
+  // แก้วครีมโซดา (โซดาเขียวมินต์ + ไอศกรีมวานิลลา + เชอร์รี่) ออกแบบเอง
+  const sodaShapes = `<path d="M24 66H96L88 150C87 158 80 163 72 163H48C40 163 33 158 32 150Z"/>
+    <path d="M26 68C22 46 42 32 60 34C80 32 98 46 94 68C90 74 84 66 80 72C76 78 70 68 64 74C58 80 52 68 46 74C40 78 34 68 26 68Z"/>
+    <circle cx="58" cy="26" r="10"/><path d="M80 2L88 6L72 70L66 68Z"/>`;
+  const soda = `<svg viewBox="0 0 120 170">
+    <g ${OUTLINE}>${sodaShapes}</g>
+    <path d="M80 2L88 6L72 70L66 68Z" fill="#fff"/>
+    <path d="M82 3L86 5M79 15L84 17M76 28L81 30M73 41L78 43M70 54L75 56" stroke="#f05a77" stroke-width="5" stroke-linecap="round"/>
+    <path d="M24 66H96L88 150C87 158 80 163 72 163H48C40 163 33 158 32 150Z" fill="#7fdcb4" stroke="#3fae86" stroke-width="2.6" stroke-linejoin="round"/>
+    <path d="M30 80H90" stroke="#b8f0d6" stroke-width="5" stroke-linecap="round" opacity=".8"/>
+    <path d="M36 90L40 146" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".55"/>
+    <circle cx="78" cy="140" r="4" fill="#fff" opacity=".8"/><circle cx="84" cy="122" r="2.6" fill="#fff" opacity=".8"/><circle cx="46" cy="150" r="3" fill="#fff" opacity=".8"/>
+    <path d="M26 68C22 46 42 32 60 34C80 32 98 46 94 68C90 74 84 66 80 72C76 78 70 68 64 74C58 80 52 68 46 74C40 78 34 68 26 68Z" fill="#fff8e4" stroke="#e8d5a6" stroke-width="2.6" stroke-linejoin="round"/>
+    <circle cx="58" cy="26" r="10" fill="#f05a77"/><circle cx="54.5" cy="22.5" r="3" fill="#fff" opacity=".8"/>
+    <path d="M60 17C62 10 66 6 72 4" fill="none" stroke="#4f7a3a" stroke-width="2.6" stroke-linecap="round"/>
+    ${face(60, 112, 1.1)}</svg>`;
+
+  const cherry = `<svg viewBox="0 0 110 110">
+    <g ${OUTLINE}><circle cx="34" cy="78" r="20"/><circle cx="76" cy="84" r="20"/><path d="M34 60C40 36 54 20 66 10M76 66C72 44 68 26 66 10"/><path d="M66 10C80 4 96 10 100 22C86 26 72 22 66 10Z"/></g>
+    <path d="M34 60C40 36 54 20 66 10M76 66C72 44 68 26 66 10" fill="none" stroke="#4f7a3a" stroke-width="3.4" stroke-linecap="round"/>
+    <path d="M66 10C80 4 96 10 100 22C86 26 72 22 66 10Z" fill="#8bc34a" stroke="#4f7a3a" stroke-width="2"/>
+    <circle cx="34" cy="78" r="20" fill="#f05a77"/><circle cx="76" cy="84" r="20" fill="#e8405f"/>
+    <circle cx="27" cy="70" r="5" fill="#fff" opacity=".75"/><circle cx="69" cy="76" r="5" fill="#fff" opacity=".75"/></svg>`;
+
+  const heart = `<svg viewBox="0 0 110 100">
+    <path d="M55 92C20 66 6 48 8 30C10 14 24 6 36 8C46 10 52 16 55 24C58 16 64 10 74 8C86 6 100 14 102 30C104 48 90 66 55 92Z" ${OUTLINE} fill="#fff"/>
+    <path d="M55 92C20 66 6 48 8 30C10 14 24 6 36 8C46 10 52 16 55 24C58 16 64 10 74 8C86 6 100 14 102 30C104 48 90 66 55 92Z" fill="#f78fb3"/>
+    <path d="M24 26C26 20 32 17 38 18" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".8"/></svg>`;
+
+  const sparkle = `<svg viewBox="0 0 100 100">
+    <path d="M50 4C54 34 66 46 96 50C66 54 54 66 50 96C46 66 34 54 4 50C34 46 46 34 50 4Z" ${OUTLINE} fill="#fff"/>
+    <path d="M50 4C54 34 66 46 96 50C66 54 54 66 50 96C46 66 34 54 4 50C34 46 46 34 50 4Z" fill="#7fdcb4"/>
+    <circle cx="50" cy="50" r="6" fill="#fff"/></svg>`;
+
   const STICKERS = {
+    soda,
+    cherry,
+    heart,
+    sparkle,
     bunny: bunny(false),
     bunnyHat: bunny(true),
     egg: `<svg viewBox="0 0 120 106">
@@ -100,9 +138,9 @@ const Collage = (() => {
   const PAPERS = [
     ['#3d63a8', '#ffffff', "'Abril Fatface', Georgia, serif"],
     ['#ffffff', '#26406a', "'Mitr', sans-serif"],
-    ['#f6c3d4', '#26406a', "'Abril Fatface', Georgia, serif"],
-    ['#bcdcf3', '#26406a', "'Mitr', sans-serif"],
-    ['#d6e45a', '#26406a', "'Abril Fatface', Georgia, serif"],
+    ['#f59ab8', '#26406a', "'Abril Fatface', Georgia, serif"],
+    ['#7fdcb4', '#26406a', "'Mitr', sans-serif"],
+    ['#c9de3c', '#26406a', "'Abril Fatface', Georgia, serif"],
     ['#26406a', '#bcdcf3', "'Mitr', sans-serif"],
   ];
   function cutText(el, text, seed = 0, baseDelay = 0) {
@@ -121,29 +159,48 @@ const Collage = (() => {
   }
 
   // ---------- เศษกระดาษฉีกบนพื้นหลัง (อยู่ขอบจอ ไม่บังเนื้อหา) ----------
+  // สีเศษกระดาษ: มินต์โซดา ฟ้า ยีนส์ ชมพูเชอร์รี่ มะนาว ครีม (สีอิ่ม ไม่ซีด)
   const SCRAPS = [
-    // [left%, top%, width%, height%, สี, องศา]
-    [-8, -2, 46, 14, '#bcdcf3', -6], [62, 4, 48, 11, '#ffffff', 5], [-12, 30, 28, 22, '#d6dde5', 4],
-    [84, 36, 30, 20, '#f6c3d4', -5], [-10, 64, 30, 16, '#cfe5f6', 6], [80, 70, 34, 18, '#bcdcf3', -4],
-    [10, 90, 50, 14, '#d6dde5', 3], [58, 92, 52, 12, '#ffffff', -6],
+    // [left%, top%, width%, height%, สี, องศา, ลายจุด?]
+    [-10, -3, 50, 15, '#7cc7e8', -6], [58, 3, 52, 12, '#7fdcb4', 5, 1], [-6, 12, 26, 9, '#fff6dc', 8],
+    [-14, 28, 30, 22, '#3d63a8', 4], [86, 22, 26, 16, '#c9de3c', -8], [82, 40, 32, 22, '#f59ab8', -5, 1],
+    [-12, 56, 28, 14, '#7fdcb4', -7], [-8, 68, 30, 18, '#7cc7e8', 6, 1], [84, 64, 30, 14, '#fff6dc', 6],
+    [78, 76, 36, 18, '#3d63a8', -4], [6, 88, 54, 15, '#f59ab8', 3], [56, 91, 54, 13, '#7fdcb4', -6, 1],
+  ];
+  // สติกเกอร์เล็กๆ บนพื้นหลัง (ตามขอบจอ)
+  const BG_STICKERS = [
+    ['sparkle', 'left:4%;top:9%;width:min(9vw,48px);transform:rotate(-10deg)'],
+    ['heart', 'right:5%;top:30%;width:min(10vw,54px);transform:rotate(14deg)'],
+    ['cherry', 'left:3%;top:46%;width:min(11vw,58px);transform:rotate(-12deg)'],
+    ['sparkle', 'right:3%;top:58%;width:min(8vw,42px);transform:rotate(20deg)'],
+    ['heart', 'left:5%;top:80%;width:min(9vw,48px);transform:rotate(-16deg)'],
+    ['soda', 'right:18%;bottom:2%;width:min(13vw,70px);transform:rotate(10deg)'],
   ];
   function buildBackground() {
     const bg = document.getElementById('paper-bg');
     if (!bg) return;
     const r = rng(41);
-    SCRAPS.forEach(([x, y, w, h, c, rot]) => {
+    SCRAPS.forEach(([x, y, w, h, c, rot, dots]) => {
       const d = document.createElement('div');
-      d.className = 'scrap';
+      d.className = dots ? 'scrap dots' : 'scrap';
       d.style.cssText = `left:${x}%;top:${y}%;width:${w}%;height:${h}%;background-color:${c};transform:rotate(${rot}deg);clip-path:${tornPolygon(r, 5)}`;
       bg.appendChild(d);
     });
     [['right:-6%;top:1%;width:min(30vw,170px);transform:rotate(12deg)'],
-     ['left:-7%;bottom:3%;width:min(26vw,150px);transform:rotate(-18deg)']].forEach(([css]) => {
+     ['left:-7%;bottom:3%;width:min(26vw,150px);transform:rotate(-18deg)'],
+     ['right:-5%;top:47%;width:min(18vw,100px);transform:rotate(30deg)']].forEach(([css]) => {
       const f = document.createElement('div');
       f.className = 'bg-flake';
       f.style.cssText = css;
       f.innerHTML = flakeSvg('#ffffff', 7);
       bg.appendChild(f);
+    });
+    BG_STICKERS.forEach(([name, css]) => {
+      const s = document.createElement('div');
+      s.className = 'bg-stk';
+      s.style.cssText = css;
+      s.innerHTML = STICKERS[name];
+      bg.appendChild(s);
     });
   }
 
