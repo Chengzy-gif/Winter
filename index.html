@@ -4,9 +4,9 @@
   <meta charset="UTF-8">
   <!-- viewport-fit=cover ให้ใช้พื้นที่เต็มจอบน iPhone ที่มีรอยบาก -->
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#143870">
+  <meta name="theme-color" content="#e4f1fb">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Winter">
   <!-- กันไม่ให้ Safari แปลงตัวเลขนับถอยหลังเป็นลิงก์เบอร์โทร -->
   <meta name="format-detection" content="telephone=no">
@@ -17,16 +17,15 @@
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
   <link rel="icon" type="image/png" href="icons/icon-192.png">
 
-  <!-- ฟอนต์: Charm (ลายมือปากกาหัวตัด) + IBM Plex Sans Thai Looped (อ่านง่าย มีหัว) -->
+  <!-- ฟอนต์: Mitr (หัวข้อ ตัวหนาอ้วน) + Itim (ลายมือ) + Abril Fatface (ตัวอักษรตัดแปะ) + IBM Plex Sans Thai Looped (เนื้อหา) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Charm:wght@400;700&family=IBM+Plex+Sans+Thai+Looped:wght@200;300;400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Itim&family=Mitr:wght@500;600&family=IBM+Plex+Sans+Thai+Looped:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <!-- แผ่นภาพไซยาโนไทป์ (พื้นหลัง) + ขอบกระดาษรอบจอ -->
-  <div class="print" aria-hidden="true"></div>
-  <div class="deckle" aria-hidden="true"></div>
+  <!-- พื้นกระดาษฟ้าน้ำแข็ง + เศษกระดาษฉีกรอบขอบจอ (เติมโดย js/collage.js) -->
+  <div id="paper-bg" class="paper-bg" aria-hidden="true"></div>
 
   <!-- หิมะตก (วาดด้วย canvas ใน js/snow.js) -->
   <canvas id="snow" aria-hidden="true"></canvas>
@@ -35,91 +34,133 @@
 
     <!-- ========== หน้าโหลด: กำลังเช็กเวลาจากอินเทอร์เน็ต ========== -->
     <section id="screen-loading" class="screen is-active">
-      <div class="card">
-        <div class="crystal spin" aria-hidden="true"></div>
-        <p class="sub">กำลังเช็กเวลาจากอินเทอร์เน็ต...</p>
+      <div class="card center">
+        <div class="paper-flake spin lift" data-flake="#ffffff" aria-hidden="true"></div>
+        <p class="torn strip">กำลังเช็กเวลาจากอินเทอร์เน็ต...</p>
       </div>
     </section>
 
     <!-- ========== หน้าออฟไลน์: ดึงเวลาไม่ได้ → ล็อกไว้ก่อน ========== -->
     <section id="screen-offline" class="screen">
       <div class="card">
-        <div class="crystal" aria-hidden="true"></div>
-        <h1>อินเทอร์เน็ตหายไปไหน 🥶</h1>
-        <p class="sub">เกมนี้ต้องเช็กเวลาจริงจากอินเทอร์เน็ตก่อนนะ ต่อ Wi-Fi หรือเน็ตมือถือแล้วกดลองใหม่ได้เลย</p>
-        <button id="btn-retry" class="btn big">ลองใหม่อีกครั้ง</button>
+        <div class="pinned lift slap" style="--r:-1deg">
+          <span class="tape blue" style="left:42%;top:calc(-2.4 * var(--u));transform:rotate(-4deg)"></span>
+          <div class="note">
+            <h1>อินเทอร์เน็ตหายไปไหน 🥶</h1>
+            <p class="sub">เกมนี้ต้องเช็กเวลาจริงจากอินเทอร์เน็ตก่อนนะ ต่อ Wi-Fi หรือเน็ตมือถือแล้วกดลองใหม่ได้เลย</p>
+            <button id="btn-retry" class="btn big">ลองใหม่อีกครั้ง</button>
+          </div>
+        </div>
+        <div class="stk lift slap side-stk" data-stk="bunny" style="--r:-8deg;--d:.2s" aria-hidden="true"></div>
       </div>
     </section>
 
     <!-- ========== โหมด 1: หน้าล็อก + นับถอยหลัง ========== -->
     <section id="screen-lock" class="screen">
       <div class="card">
-        <h1 id="tease-title">จับได้แล้วน้า 😏</h1>
-        <p id="tease-text" class="sub">แอบมาก่อนเวลา... กลับมาวันที่ 29 นะ</p>
-
-        <!-- ข้อความพิเศษถ้าจับได้ว่าแอบเปลี่ยนเวลาเครื่อง -->
-        <p id="clock-cheat" class="cheat" hidden>แอบเลื่อนวันที่ในเครื่องหรอ? 🙃 ไม่ได้ผลหรอกน้า เวลาเช็กจากเน็ตจ้า</p>
-
-        <!-- นับถอยหลัง: วันตัวใหญ่ ชั่วโมง:นาที:วินาที ตัวเล็กข้างล่าง -->
-        <div class="countdown" aria-live="polite">
-          <p class="cd-days"><span id="cd-d">--</span><small>วัน</small></p>
-          <p class="cd-clock"><span id="cd-h">--</span>:<span id="cd-m">--</span>:<span id="cd-s">--</span></p>
-          <p class="cd-caption">ห้องมืดจะเปิดวันที่ 29 ธ.ค. เวลา 00:00 น.</p>
+        <div class="deco-row" aria-hidden="true">
+          <div class="stamp lift slap" style="width:calc(21 * var(--u));--r:-8deg;--d:.05s">
+            <div class="stamp-in" data-flake="#ffffff"><span>29.12</span></div>
+          </div>
+          <div class="stk lift slap" data-stk="star" style="width:calc(15 * var(--u));--r:14deg;--d:.12s"></div>
         </div>
 
-        <p class="note">ระหว่างนี้ห้ามแกะซองจดหมายในกล่องนะ ✉️🔒</p>
-        <p class="visit" id="visit-count"></p>
+        <div class="pinned lift slap" style="--r:-1.5deg;--d:.2s">
+          <div class="burst" data-burst="7" data-fill="#f6c3d4" aria-hidden="true"></div>
+          <span class="tape" style="left:calc(-4 * var(--u));top:calc(-2 * var(--u));transform:rotate(-32deg)"></span>
+          <span class="tape blue" style="right:calc(-4 * var(--u));top:calc(-1 * var(--u));transform:rotate(28deg)"></span>
+          <div class="note">
+            <h1 id="tease-title">จับได้แล้วน้า 😏</h1>
+            <p id="tease-text" class="hand">แอบมาก่อนเวลา... กลับมาวันที่ 29 นะ</p>
+
+            <!-- ข้อความพิเศษถ้าจับได้ว่าแอบเปลี่ยนเวลาเครื่อง -->
+            <p id="clock-cheat" class="cheat" hidden>แอบเลื่อนวันที่ในเครื่องหรอ? 🙃 ไม่ได้ผลหรอกน้า เวลาเช็กจากเน็ตจ้า</p>
+
+            <!-- นับถอยหลัง: วันเป็นตัวอักษรตัดแปะ ชั่วโมง:นาที:วินาที ตัวเล็กข้างล่าง -->
+            <div class="countdown">
+              <div class="days"><p class="cut" id="cd-d">--</p><small>วัน</small></div>
+              <p class="clock"><span id="cd-h">--</span>:<span id="cd-m">--</span>:<span id="cd-s">--</span></p>
+              <p class="caption">สมุดภาพจะเปิดวันที่ 29 ธ.ค. เวลา 00:00 น.</p>
+            </div>
+          </div>
+          <p class="gift-tag visit-tag" id="visit-count"></p>
+        </div>
+
+        <div class="talk">
+          <div class="stk lift slap talk-bunny" data-stk="bunny" style="--r:-6deg;--d:.45s" aria-hidden="true"></div>
+          <div class="lift slap talk-bubble" style="--r:3deg;--d:.38s">
+            <p class="bubble">ระหว่างนี้ห้ามแกะซองจดหมายในกล่องนะ ✉️🔒</p>
+          </div>
+          <div class="stk lift slap talk-egg" data-stk="egg" style="--r:10deg;--d:.52s" aria-hidden="true"></div>
+        </div>
+
         <!-- คำแนะนำให้เพิ่มลงหน้าจอโฮม (โชว์เฉพาะตอนเปิดใน Safari) -->
-        <p id="a2hs-tip" class="a2hs-tip" hidden>💡 กดปุ่มแชร์ <span class="share-ic">⬆</span> แล้วเลือก "เพิ่มไปยังหน้าจอโฮม" จะได้เปิดง่ายๆ ในวันจริงนะ</p>
+        <p id="a2hs-tip" class="tip-note" hidden>💡 กดปุ่มแชร์ <span class="share-ic">⬆</span> แล้วเลือก "เพิ่มไปยังหน้าจอโฮม" จะได้เปิดง่ายๆ ในวันจริงนะ</p>
       </div>
     </section>
 
     <!-- ========== หน้าต้อนรับวันเกิด (เห็นครั้งแรกที่ปลดล็อก) ========== -->
     <section id="screen-welcome" class="screen">
       <div class="card">
-        <!-- เกล็ดหิมะแบบ "โฟโตแกรม" (เงาของของจริงบนกระดาษ) -->
-        <svg class="photogram" viewBox="-50 -50 100 100" aria-hidden="true">
-          <g id="pg-arm" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" fill="none">
-            <path d="M0 0V-44M0-30l-11-11M0-30l11-11M0-16l-8-8M0-16l8-8M0-40l-5-5M0-40l5-5"/>
-          </g>
-          <use href="#pg-arm" transform="rotate(60)"/>
-          <use href="#pg-arm" transform="rotate(120)"/>
-          <use href="#pg-arm" transform="rotate(180)"/>
-          <use href="#pg-arm" transform="rotate(240)"/>
-          <use href="#pg-arm" transform="rotate(300)"/>
-          <circle r="5" fill="currentColor"/>
-        </svg>
-        <h1 class="welcome-title">สุขสันต์วันเกิดนะ <span class="name">Winter</span></h1>
-        <p class="sub">ห้องมืดเปิดแล้ว ฟิล์ม 7 รูปรอให้ถ่ายอยู่ ล้างครบเมื่อไหร่ จะรู้ว่าซองในกล่องมีไว้ทำไม 😏</p>
-        <button id="welcome-start" class="btn big">เริ่มถ่ายรูปแรก</button>
+        <div class="deco-row end" aria-hidden="true">
+          <div class="stk lift slap" data-stk="egg" style="width:calc(20 * var(--u));--r:-12deg;--d:.1s"></div>
+          <div class="stk lift slap" data-stk="banana" style="width:calc(33 * var(--u));--r:16deg;--d:.05s"></div>
+        </div>
+
+        <div class="hero">
+          <div class="burst slap" data-burst="31" data-fill="#ffffff" style="--r:-4deg;--d:.18s" aria-hidden="true"></div>
+          <h1 class="hero-title" aria-label="สุขสันต์วันเกิดนะ Winter">
+            <span class="torn strip lift slap" style="--r:-4deg;--d:.3s" aria-hidden="true">สุขสันต์วันเกิดนะ</span>
+            <span class="cut name-cut" data-cut="Winter" data-delay=".45" aria-hidden="true"></span>
+          </h1>
+          <p class="gift-tag lift slap hero-tag" style="--r:6deg;--d:1s">ถึง Winter 🎂</p>
+        </div>
+
+        <div class="pinned lift slap" style="--r:1deg;--d:1.1s">
+          <span class="tape lime" style="right:calc(10 * var(--u));top:calc(-2.6 * var(--u));transform:rotate(6deg)"></span>
+          <div class="note">
+            <p class="sub">สมุดภาพเล่มนี้ยังว่างอยู่ 7 หน้า ช่วยถ่ายรูปมาแปะให้เต็มหน่อย ครบเมื่อไหร่จะรู้ว่าซองในกล่องมีไว้ทำไม 😏</p>
+            <button id="welcome-start" class="btn big">เริ่มถ่ายรูปแรก</button>
+          </div>
+          <div class="stk lift slap corner-stk" data-stk="bunnyHat" style="--r:-8deg;--d:1.25s" aria-hidden="true"></div>
+          <div class="stamp lift slap corner-stamp" style="--r:9deg;--d:1.35s" aria-hidden="true">
+            <div class="stamp-in" data-flake="#ffffff"><span>7 รูป</span></div>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- ========== โหมด 2: แผ่นฟิล์ม (รวมเควส) ========== -->
+    <!-- ========== โหมด 2: สมุดภาพ (รวมเควส) ========== -->
     <section id="screen-game" class="screen">
-      <div class="card">
-        <h1>แผ่นฟิล์มของ Winter</h1>
-        <p class="sub">ถ่ายให้ครบ 7 รูป แล้วทั้งหมดจะล้างออกมาเป็นอัลบั้ม</p>
-        <p id="progress-text" class="progress-text"></p>
+      <div class="card wide">
+        <div class="page-head">
+          <h1 class="torn strip title-strip">สมุดภาพของ Winter</h1>
+          <div class="stk lift head-stk" data-stk="star" style="--r:12deg" aria-hidden="true"></div>
+        </div>
+        <p class="sub hand">ถ่ายให้ครบ 7 รูป แล้วทั้งหมดจะกลายเป็นอัลบั้ม</p>
+        <p id="progress-text" class="gift-tag progress-tag"></p>
         <ol id="quest-list" class="quest-list"></ol>
         <p id="list-msg" class="list-msg"></p>
         <!-- โชว์เมื่อถ่ายครบ 7 รูปแล้ว: กลับไปดูอัลบั้ม -->
-        <button id="to-album" class="link-btn" hidden>ดูอัลบั้มที่ล้างแล้ว</button>
+        <button id="to-album" class="btn big" hidden>ดูอัลบั้มที่ทำเสร็จแล้ว</button>
       </div>
     </section>
 
     <!-- ========== หน้าเควสเดี่ยว ========== -->
     <section id="screen-quest" class="screen">
       <div class="card">
-        <button id="quest-back" class="back">‹ กลับไปแผ่นฟิล์ม</button>
-        <p id="quest-num" class="quest-num"></p>
-        <h1 id="quest-title"></h1>
-        <p id="quest-text" class="sub"></p>
+        <button id="quest-back" class="back">‹ กลับไปสมุดภาพ</button>
+        <p id="quest-num" class="gift-tag quest-num"></p>
+        <h1 id="quest-title" class="torn strip title-strip"></h1>
+        <p id="quest-text" class="note quest-text"></p>
 
-        <!-- ช่องมองภาพ: ยังไม่ถ่ายโชว์ไอคอน, ถ่ายแล้วโชว์รูป -->
-        <div class="viewfinder">
-          <span id="quest-icon" class="quest-icon" aria-hidden="true"></span>
-          <img id="quest-photo" class="quest-photo" alt="รูปที่ถ่ายไว้" hidden>
+        <!-- โพลารอยด์: ยังไม่ถ่ายโชว์ไอคอน, ถ่ายแล้วโชว์รูป -->
+        <div class="polaroid viewfinder">
+          <span class="tape" style="left:calc(50% - 12 * var(--u));top:calc(-2.6 * var(--u));transform:rotate(-3deg)"></span>
+          <div class="pol-photo">
+            <span id="quest-icon" class="quest-icon" aria-hidden="true"></span>
+            <img id="quest-photo" class="quest-photo" alt="รูปที่ถ่ายไว้" hidden>
+          </div>
         </div>
 
         <!-- ผลการตรวจ -->
@@ -137,20 +178,25 @@
     <!-- ========== อัลบั้มรูป (ครบ 7 เควสแล้ว) ========== -->
     <section id="screen-album" class="screen">
       <div class="card">
-        <h1>ล้างรูปเสร็จแล้ว</h1>
-        <p class="sub">ครบทั้ง 7 รูป นี่คืออัลบั้มของวันนี้</p>
+        <div class="page-head">
+          <h1 class="torn strip title-strip">อัลบั้มเสร็จแล้ว!</h1>
+          <div class="stk lift head-stk" data-stk="bunnyHat" style="--r:8deg" aria-hidden="true"></div>
+        </div>
+        <p class="sub hand">ครบทั้ง 7 รูป นี่คือสมุดภาพของวันนี้</p>
 
         <div class="album-frame">
-          <p id="album-loading" class="album-loading">กำลังล้างรูปอยู่...</p>
+          <p id="album-loading" class="album-loading">กำลังแปะรูปลงอัลบั้ม...</p>
           <!-- กดค้างที่รูปนี้บน iPhone → "เพิ่มไปยังรูปภาพ" ได้ -->
           <img id="album-img" class="album-img" alt="อัลบั้มรูป Winter" hidden>
+          <span class="tape" style="left:calc(-3 * var(--u));top:calc(-1 * var(--u));transform:rotate(-35deg)"></span>
+          <span class="tape blue" style="right:calc(-3 * var(--u));bottom:calc(-1 * var(--u));transform:rotate(-35deg)"></span>
         </div>
 
         <p id="album-tip" class="album-tip">หรือกดค้างที่รูป แล้วเลือก "เพิ่มไปยังรูปภาพ" ก็ได้</p>
         <div class="quest-actions">
           <button id="album-save" class="btn big">บันทึกอัลบั้มลงเครื่อง</button>
           <button id="album-next" class="btn ghost">ไปต่อ</button>
-          <button id="album-back" class="link-btn">กลับไปแผ่นฟิล์ม</button>
+          <button id="album-back" class="link-btn">กลับไปสมุดภาพ</button>
         </div>
       </div>
     </section>
@@ -158,15 +204,15 @@
     <!-- ========== ตอนจบ: ชนะเกม + ซองจดหมาย ========== -->
     <section id="screen-end" class="screen">
       <div class="card end-card">
-        <!-- มงกุฎเส้นขาว (วาดด้วย SVG เอง) -->
-        <svg class="crown" viewBox="0 0 120 80" aria-hidden="true">
-          <path d="M10 70 L16 22 L38 46 L60 8 L82 46 L104 22 L110 70 Z" fill="none" stroke="#f3f8fc" stroke-width="4" stroke-linejoin="round"/>
-          <path d="M14 62 H106" stroke="#f3f8fc" stroke-width="4" stroke-linecap="round"/>
-          <circle cx="60" cy="8" r="5" fill="#f0a0bd"/>
-        </svg>
-
-        <h1 class="end-title">Winter ชนะเกมแล้ว 🎉</h1>
-        <p class="sub end-sub">ถ่ายครบทั้ง 7 รูป เก่งที่สุดในโลกเลย</p>
+        <div class="hero end-hero">
+          <div class="burst slap" data-burst="53" data-fill="#d6e45a" style="--r:6deg;--d:.05s" aria-hidden="true"></div>
+          <h1 class="hero-title" aria-label="Winter ชนะเกมแล้ว">
+            <span class="cut name-cut" data-cut="Winter" data-delay=".2" aria-hidden="true"></span>
+            <span class="torn strip lift slap" style="--r:3deg;--d:.75s" aria-hidden="true">ชนะเกมแล้ว 🎉</span>
+          </h1>
+          <div class="stk lift slap end-stk" data-stk="star" style="--r:-14deg;--d:.9s" aria-hidden="true"></div>
+        </div>
+        <p class="sub hand end-sub">ถ่ายครบทั้ง 7 รูป เก่งที่สุดในโลกเลย</p>
 
         <!-- ซองจดหมาย: แตะเพื่อเปิด -->
         <button id="envelope" class="envelope" aria-label="แตะเพื่อเปิดซอง">
@@ -183,9 +229,15 @@
 
         <!-- ข้อความหลังเปิดซอง -->
         <div id="end-message" class="end-message" hidden>
-          <p class="end-big">ตอนนี้แกะซองจดหมายในกล่องได้แล้ว 💌</p>
-          <p class="sub">ในซองมีของวิเศษซ่อนอยู่... คนที่ให้กล่องนี้จะทำตาม<b>คำขอของ Winter 1 ข้อ</b> คิดดีๆ ก่อนขอนะ 😏</p>
-          <p class="end-hbd">สุขสันต์วันเกิดนะ Winter ❄️</p>
+          <div class="pinned lift">
+            <span class="tape" style="left:calc(8 * var(--u));top:calc(-2.4 * var(--u));transform:rotate(-6deg)"></span>
+            <div class="note">
+              <p class="end-big">ตอนนี้แกะซองจดหมายในกล่องได้แล้ว 💌</p>
+              <p class="sub">ในซองมีของวิเศษซ่อนอยู่... คนที่ให้กล่องนี้จะทำตาม<b>คำขอของ Winter 1 ข้อ</b> คิดดีๆ ก่อนขอนะ 😏</p>
+              <p class="end-hbd">สุขสันต์วันเกิดนะ Winter ❄️</p>
+            </div>
+            <div class="stk lift corner-stk" data-stk="bunnyHat" style="--r:-8deg" aria-hidden="true"></div>
+          </div>
         </div>
 
         <button id="end-back" class="link-btn">กลับไปดูอัลบั้ม</button>
@@ -238,6 +290,7 @@
   <button id="sound-toggle" class="sound-toggle" aria-label="ปิดเสียง">🔊</button>
 
   <script src="js/config.js"></script>
+  <script src="js/collage.js"></script>
   <script src="js/time.js"></script>
   <script src="js/snow.js"></script>
   <script src="js/sound.js"></script>

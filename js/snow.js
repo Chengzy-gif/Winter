@@ -48,7 +48,7 @@
 
   resize();
   window.addEventListener('resize', resize);
-  ctx.fillStyle = '#ffffff';
+  ctx.fillStyle = '#9fc4e6'; // ฟ้าอ่อน ให้เห็นบนพื้นกระดาษสีอ่อน
   flakes = Array.from({ length: COUNT }, () => makeFlake(true));
   requestAnimationFrame(tick);
 })();

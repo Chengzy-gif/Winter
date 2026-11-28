@@ -8,7 +8,10 @@ const $ = (id) => document.getElementById(id);
 // เปลี่ยนหน้าจอ (ซ่อนทุกหน้า แล้วโชว์หน้าที่ต้องการ)
 function showScreen(name) {
   document.querySelectorAll('.screen').forEach((s) => s.classList.remove('is-active'));
-  $('screen-' + name).classList.add('is-active');
+  const el = $('screen-' + name);
+  el.classList.add('is-active');
+  el.scrollTop = 0;
+  Collage.play(el); // ของในหน้าแปะลงมาทีละชิ้น
 }
 
 // อ่าน/เขียน localStorage แบบไม่พัง (Safari โหมดส่วนตัวอาจ error)
@@ -61,7 +64,9 @@ function pad(n) { return String(n).padStart(2, '0'); }
 
 function renderCountdown(msLeft) {
   const s = Math.max(0, Math.floor(msLeft / 1000));
-  $('cd-d').textContent = Math.floor(s / 86400);
+  // เลขวันเป็นตัวอักษรตัดแปะ: วาดใหม่เฉพาะตอนเลขเปลี่ยน
+  const days = String(Math.floor(s / 86400));
+  if ($('cd-d').getAttribute('aria-label') !== days) Collage.cutText($('cd-d'), days, 0, 0.5);
   $('cd-h').textContent = pad(Math.floor((s % 86400) / 3600));
   $('cd-m').textContent = pad(Math.floor((s % 3600) / 60));
   $('cd-s').textContent = pad(s % 60);

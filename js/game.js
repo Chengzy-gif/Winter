@@ -129,7 +129,7 @@ const Game = (() => {
     $('quest-shoot').textContent = done ? '📸 ถ่ายใหม่' : fails ? '📸 ลองอีกครั้ง' : '📸 ถ่ายเลย';
     $('quest-shoot').classList.toggle('ghost', done);
     $('quest-next').hidden = !done;
-    $('quest-next').textContent = nextQuest() ? 'รูปต่อไป' : 'ไปล้างรูปกัน 🎉';
+    $('quest-next').textContent = nextQuest() ? 'รูปต่อไป' : 'ไปดูอัลบั้มกัน 🎉';
 
     const hint = $('quest-hint');
     hint.hidden = !(verified && !done && fails >= HINT_AFTER && q.hint);

@@ -12,7 +12,7 @@
    ถ้าแก้ไฟล์แล้วอยากล้างแคชเก่าทั้งหมด: เปลี่ยนเลข VERSION
    ========================================================= */
 
-const VERSION = 'winter-v2';
+const VERSION = 'winter-v3';
 
 // ไฟล์หลักที่โหลดเก็บไว้ตั้งแต่ครั้งแรก
 const SHELL = [
@@ -21,6 +21,7 @@ const SHELL = [
   'manifest.webmanifest',
   'css/style.css',
   'js/config.js',
+  'js/collage.js',
   'js/time.js',
   'js/snow.js',
   'js/sound.js',
@@ -35,8 +36,6 @@ const SHELL = [
   'icons/apple-touch-icon.png',
   'icons/icon-192.png',
   'icons/icon-512.png',
-  'assets/print.jpg',
-  'assets/deckle.png',
 ];
 
 self.addEventListener('install', (event) => {
