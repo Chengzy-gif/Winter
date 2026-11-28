@@ -35,8 +35,7 @@ const Game = (() => {
   async function renderList() {
     freeUrls();
     const n = doneCount();
-    $('progress-fill').style.width = (n / QUESTS.length) * 100 + '%';
-    $('progress-text').textContent = `ผ่านแล้ว ${n} / ${QUESTS.length}`;
+    $('progress-text').textContent = `ถ่ายแล้ว ${n} / ${QUESTS.length} รูป`;
     $('list-msg').textContent = '';
     $('to-album').hidden = n < QUESTS.length; // ครบแล้วโชว์ปุ่มกลับไปอัลบั้ม
 
@@ -68,7 +67,7 @@ const Game = (() => {
         btn.classList.remove('shake');
         void btn.offsetWidth; // รีสตาร์ทแอนิเมชัน
         btn.classList.add('shake');
-        $('list-msg').textContent = 'ทำเควสก่อนหน้าให้ผ่านก่อนน้า 😝';
+        $('list-msg').textContent = 'ถ่ายรูปก่อนหน้าให้เสร็จก่อนน้า 😝';
       });
       li.appendChild(btn);
       list.appendChild(li);
@@ -87,7 +86,7 @@ const Game = (() => {
     current = q;
     const idx = QUESTS.indexOf(q);
     $('quest-icon').textContent = q.icon;
-    $('quest-num').textContent = `เควสที่ ${idx + 1} / ${QUESTS.length}`;
+    $('quest-num').textContent = `รูปที่ ${idx + 1} / ${QUESTS.length}`;
     $('quest-title').textContent = q.title;
     $('quest-text').textContent = q.text;
     $('quest-result').hidden = true;
@@ -98,7 +97,7 @@ const Game = (() => {
     if (photo) urls.push(photo.url);
 
     if (progress.done[q.id]) {
-      setResult(progress.skipped[q.id] ? 'ข้ามเควสนี้ไปแล้ว ถ่ายใหม่ได้นะ' : 'ผ่านเควสนี้แล้ว ✓ อยากถ่ายใหม่ก็ได้', 'ok');
+      setResult(progress.skipped[q.id] ? 'ข้ามรูปนี้ไปแล้ว ถ่ายใหม่ได้นะ' : 'รูปนี้ผ่านแล้ว ✓ อยากถ่ายใหม่ก็ได้', 'ok');
     }
     updateButtons();
     showScreen('quest');
@@ -130,7 +129,7 @@ const Game = (() => {
     $('quest-shoot').textContent = done ? '📸 ถ่ายใหม่' : fails ? '📸 ลองอีกครั้ง' : '📸 ถ่ายเลย';
     $('quest-shoot').classList.toggle('ghost', done);
     $('quest-next').hidden = !done;
-    $('quest-next').textContent = nextQuest() ? 'เควสต่อไป ›' : 'ไปต่อ 🎉';
+    $('quest-next').textContent = nextQuest() ? 'รูปต่อไป' : 'ไปล้างรูปกัน 🎉';
 
     const hint = $('quest-hint');
     hint.hidden = !(verified && !done && fails >= HINT_AFTER && q.hint);

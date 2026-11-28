@@ -4,9 +4,9 @@
   <meta charset="UTF-8">
   <!-- viewport-fit=cover ให้ใช้พื้นที่เต็มจอบน iPhone ที่มีรอยบาก -->
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#dcefff">
+  <meta name="theme-color" content="#143870">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Winter">
   <!-- กันไม่ให้ Safari แปลงตัวเลขนับถอยหลังเป็นลิงก์เบอร์โทร -->
   <meta name="format-detection" content="telephone=no">
@@ -17,12 +17,17 @@
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
   <link rel="icon" type="image/png" href="icons/icon-192.png">
 
+  <!-- ฟอนต์: Charm (ลายมือปากกาหัวตัด) + IBM Plex Sans Thai Looped (อ่านง่าย มีหัว) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Charm:wght@400;700&family=IBM+Plex+Sans+Thai+Looped:wght@200;300;400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+  <!-- แผ่นภาพไซยาโนไทป์ (พื้นหลัง) + ขอบกระดาษรอบจอ -->
+  <div class="print" aria-hidden="true"></div>
+  <div class="deckle" aria-hidden="true"></div>
+
   <!-- หิมะตก (วาดด้วย canvas ใน js/snow.js) -->
   <canvas id="snow" aria-hidden="true"></canvas>
 
@@ -41,29 +46,28 @@
       <div class="card">
         <div class="crystal" aria-hidden="true"></div>
         <h1>อินเทอร์เน็ตหายไปไหน 🥶</h1>
-        <p class="sub">เกมนี้ต้องเช็กเวลาจริงจากอินเทอร์เน็ตก่อนนะ<br>ต่อ Wi-Fi หรือเน็ตมือถือแล้วกดลองใหม่ได้เลย</p>
-        <button id="btn-retry" class="btn">ลองใหม่อีกครั้ง</button>
+        <p class="sub">เกมนี้ต้องเช็กเวลาจริงจากอินเทอร์เน็ตก่อนนะ ต่อ Wi-Fi หรือเน็ตมือถือแล้วกดลองใหม่ได้เลย</p>
+        <button id="btn-retry" class="btn big">ลองใหม่อีกครั้ง</button>
       </div>
     </section>
 
     <!-- ========== โหมด 1: หน้าล็อก + นับถอยหลัง ========== -->
     <section id="screen-lock" class="screen">
       <div class="card">
-        <div class="crystal" aria-hidden="true"></div>
         <h1 id="tease-title">จับได้แล้วน้า 😏</h1>
         <p id="tease-text" class="sub">แอบมาก่อนเวลา... กลับมาวันที่ 29 นะ</p>
 
         <!-- ข้อความพิเศษถ้าจับได้ว่าแอบเปลี่ยนเวลาเครื่อง -->
         <p id="clock-cheat" class="cheat" hidden>แอบเลื่อนวันที่ในเครื่องหรอ? 🙃 ไม่ได้ผลหรอกน้า เวลาเช็กจากเน็ตจ้า</p>
 
+        <!-- นับถอยหลัง: วันตัวใหญ่ ชั่วโมง:นาที:วินาที ตัวเล็กข้างล่าง -->
         <div class="countdown" aria-live="polite">
-          <div class="cd-cell"><span id="cd-d">--</span><small>วัน</small></div>
-          <div class="cd-cell"><span id="cd-h">--</span><small>ชั่วโมง</small></div>
-          <div class="cd-cell"><span id="cd-m">--</span><small>นาที</small></div>
-          <div class="cd-cell"><span id="cd-s">--</span><small>วินาที</small></div>
+          <p class="cd-days"><span id="cd-d">--</span><small>วัน</small></p>
+          <p class="cd-clock"><span id="cd-h">--</span>:<span id="cd-m">--</span>:<span id="cd-s">--</span></p>
+          <p class="cd-caption">ห้องมืดจะเปิดวันที่ 29 ธ.ค. เวลา 00:00 น.</p>
         </div>
 
-        <p class="note">ระหว่างนี้... ห้ามแกะซองจดหมายในกล่องนะ ✉️🔒</p>
+        <p class="note">ระหว่างนี้ห้ามแกะซองจดหมายในกล่องนะ ✉️🔒</p>
         <p class="visit" id="visit-count"></p>
         <!-- คำแนะนำให้เพิ่มลงหน้าจอโฮม (โชว์เฉพาะตอนเปิดใน Safari) -->
         <p id="a2hs-tip" class="a2hs-tip" hidden>💡 กดปุ่มแชร์ <span class="share-ic">⬆</span> แล้วเลือก "เพิ่มไปยังหน้าจอโฮม" จะได้เปิดง่ายๆ ในวันจริงนะ</p>
@@ -72,41 +76,51 @@
 
     <!-- ========== หน้าต้อนรับวันเกิด (เห็นครั้งแรกที่ปลดล็อก) ========== -->
     <section id="screen-welcome" class="screen">
-      <div class="card welcome-card">
-        <div class="cake" aria-hidden="true">
-          <span class="flame"></span>
-          <div class="crystal big"></div>
-        </div>
-        <h1 class="welcome-title">สุขสันต์วันเกิดนะ<br><span class="name-glow">Winter</span> 🎂</h1>
-        <p class="sub">ประตูน้ำแข็งเปิดแล้ว! ❄️<br>วันนี้มีภารกิจถ่ายรูป 7 อย่างรออยู่<br>ทำครบแล้วจะรู้ว่าซองในกล่องมีไว้ทำไม 😏</p>
-        <button id="welcome-start" class="btn big">เริ่มเลย! ✨</button>
+      <div class="card">
+        <!-- เกล็ดหิมะแบบ "โฟโตแกรม" (เงาของของจริงบนกระดาษ) -->
+        <svg class="photogram" viewBox="-50 -50 100 100" aria-hidden="true">
+          <g id="pg-arm" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" fill="none">
+            <path d="M0 0V-44M0-30l-11-11M0-30l11-11M0-16l-8-8M0-16l8-8M0-40l-5-5M0-40l5-5"/>
+          </g>
+          <use href="#pg-arm" transform="rotate(60)"/>
+          <use href="#pg-arm" transform="rotate(120)"/>
+          <use href="#pg-arm" transform="rotate(180)"/>
+          <use href="#pg-arm" transform="rotate(240)"/>
+          <use href="#pg-arm" transform="rotate(300)"/>
+          <circle r="5" fill="currentColor"/>
+        </svg>
+        <h1 class="welcome-title">สุขสันต์วันเกิดนะ <span class="name">Winter</span></h1>
+        <p class="sub">ห้องมืดเปิดแล้ว ฟิล์ม 7 รูปรอให้ถ่ายอยู่ ล้างครบเมื่อไหร่ จะรู้ว่าซองในกล่องมีไว้ทำไม 😏</p>
+        <button id="welcome-start" class="btn big">เริ่มถ่ายรูปแรก</button>
       </div>
     </section>
 
-    <!-- ========== โหมด 2: หน้ารวมเควส ========== -->
+    <!-- ========== โหมด 2: แผ่นฟิล์ม (รวมเควส) ========== -->
     <section id="screen-game" class="screen">
       <div class="card">
-        <h1>เควสของ Winter ❄️</h1>
-        <p class="sub">ทำครบ 7 เควส แล้วจะได้ของขวัญชิ้นพิเศษ 🎁</p>
-        <div class="progress"><div id="progress-fill"></div></div>
+        <h1>แผ่นฟิล์มของ Winter</h1>
+        <p class="sub">ถ่ายให้ครบ 7 รูป แล้วทั้งหมดจะล้างออกมาเป็นอัลบั้ม</p>
         <p id="progress-text" class="progress-text"></p>
         <ol id="quest-list" class="quest-list"></ol>
         <p id="list-msg" class="list-msg"></p>
-        <button id="to-album" class="btn big" hidden>📸 ดูอัลบั้ม</button>
+        <!-- โชว์เมื่อถ่ายครบ 7 รูปแล้ว: กลับไปดูอัลบั้ม -->
+        <button id="to-album" class="link-btn" hidden>ดูอัลบั้มที่ล้างแล้ว</button>
       </div>
     </section>
 
     <!-- ========== หน้าเควสเดี่ยว ========== -->
     <section id="screen-quest" class="screen">
       <div class="card">
-        <button id="quest-back" class="back" aria-label="กลับ">‹ กลับ</button>
-        <div id="quest-icon" class="quest-icon"></div>
+        <button id="quest-back" class="back">‹ กลับไปแผ่นฟิล์ม</button>
         <p id="quest-num" class="quest-num"></p>
         <h1 id="quest-title"></h1>
         <p id="quest-text" class="sub"></p>
 
-        <!-- รูปที่ถ่ายไว้ (ถ้ามี) -->
-        <img id="quest-photo" class="quest-photo" alt="" hidden>
+        <!-- ช่องมองภาพ: ยังไม่ถ่ายโชว์ไอคอน, ถ่ายแล้วโชว์รูป -->
+        <div class="viewfinder">
+          <span id="quest-icon" class="quest-icon" aria-hidden="true"></span>
+          <img id="quest-photo" class="quest-photo" alt="รูปที่ถ่ายไว้" hidden>
+        </div>
 
         <!-- ผลการตรวจ -->
         <p id="quest-result" class="quest-result" hidden></p>
@@ -114,8 +128,8 @@
 
         <div class="quest-actions">
           <button id="quest-shoot" class="btn big">📸 ถ่ายเลย</button>
-          <button id="quest-next" class="btn big" hidden>เควสต่อไป ›</button>
-          <button id="quest-skip" class="btn ghost" hidden>ข้ามเควสนี้ไปก่อน</button>
+          <button id="quest-next" class="btn big" hidden>รูปต่อไป</button>
+          <button id="quest-skip" class="btn ghost" hidden>ข้ามรูปนี้ไปก่อน</button>
         </div>
       </div>
     </section>
@@ -123,20 +137,20 @@
     <!-- ========== อัลบั้มรูป (ครบ 7 เควสแล้ว) ========== -->
     <section id="screen-album" class="screen">
       <div class="card">
-        <h1>อัลบั้มของ Winter 📸</h1>
-        <p class="sub">ครบ 7 เควสแล้ว! นี่คือของที่ระลึกจากวันนี้</p>
+        <h1>ล้างรูปเสร็จแล้ว</h1>
+        <p class="sub">ครบทั้ง 7 รูป นี่คืออัลบั้มของวันนี้</p>
 
         <div class="album-frame">
-          <p id="album-loading" class="album-loading">กำลังแช่แข็งรูปให้อยู่... ❄️</p>
+          <p id="album-loading" class="album-loading">กำลังล้างรูปอยู่...</p>
           <!-- กดค้างที่รูปนี้บน iPhone → "เพิ่มไปยังรูปภาพ" ได้ -->
           <img id="album-img" class="album-img" alt="อัลบั้มรูป Winter" hidden>
         </div>
 
-        <p id="album-tip" class="album-tip">หรือกดค้างที่รูป แล้วเลือก "เพิ่มไปยังรูปภาพ" ก็ได้นะ</p>
+        <p id="album-tip" class="album-tip">หรือกดค้างที่รูป แล้วเลือก "เพิ่มไปยังรูปภาพ" ก็ได้</p>
         <div class="quest-actions">
-          <button id="album-save" class="btn big">💾 บันทึกรูปลงเครื่อง</button>
-          <button id="album-next" class="btn ghost">ไปต่อ ›</button>
-          <button id="album-back" class="link-btn">ดูเควสทั้งหมด</button>
+          <button id="album-save" class="btn big">บันทึกอัลบั้มลงเครื่อง</button>
+          <button id="album-next" class="btn ghost">ไปต่อ</button>
+          <button id="album-back" class="link-btn">กลับไปแผ่นฟิล์ม</button>
         </div>
       </div>
     </section>
@@ -144,31 +158,22 @@
     <!-- ========== ตอนจบ: ชนะเกม + ซองจดหมาย ========== -->
     <section id="screen-end" class="screen">
       <div class="card end-card">
-        <!-- มงกุฎน้ำแข็ง (วาดด้วย SVG เอง) -->
+        <!-- มงกุฎเส้นขาว (วาดด้วย SVG เอง) -->
         <svg class="crown" viewBox="0 0 120 80" aria-hidden="true">
-          <defs>
-            <linearGradient id="crownG" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#ffffff"/>
-              <stop offset="1" stop-color="#7fbde8"/>
-            </linearGradient>
-          </defs>
-          <path d="M10 70 L16 22 L38 46 L60 8 L82 46 L104 22 L110 70 Z" fill="url(#crownG)" stroke="#3d84bf" stroke-width="3" stroke-linejoin="round"/>
-          <rect x="10" y="64" width="100" height="10" rx="4" fill="#dfe8f1" stroke="#3d84bf" stroke-width="3"/>
-          <circle cx="60" cy="8" r="5" fill="#ff8fb8"/>
-          <circle cx="16" cy="22" r="4" fill="#ffffff" stroke="#3d84bf" stroke-width="2"/>
-          <circle cx="104" cy="22" r="4" fill="#ffffff" stroke="#3d84bf" stroke-width="2"/>
-          <path d="M60 40 l4 8 l-4 8 l-4 -8 Z" fill="#7fbde8"/>
+          <path d="M10 70 L16 22 L38 46 L60 8 L82 46 L104 22 L110 70 Z" fill="none" stroke="#f3f8fc" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M14 62 H106" stroke="#f3f8fc" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="60" cy="8" r="5" fill="#f0a0bd"/>
         </svg>
 
         <h1 class="end-title">Winter ชนะเกมแล้ว 🎉</h1>
-        <p class="sub end-sub">ผ่านครบทั้ง 7 เควส เก่งที่สุดในโลกเลย</p>
+        <p class="sub end-sub">ถ่ายครบทั้ง 7 รูป เก่งที่สุดในโลกเลย</p>
 
         <!-- ซองจดหมาย: แตะเพื่อเปิด -->
         <button id="envelope" class="envelope" aria-label="แตะเพื่อเปิดซอง">
           <span class="env-back"></span>
           <span class="letter">
-            <b>ภารกิจสุดท้าย ✉️</b>
-            ไปแกะซองจดหมายในกล่อง<br>ได้แล้วนะ!
+            <b>ภารกิจสุดท้าย</b>
+            ไปแกะซองจดหมายในกล่อง ได้แล้วนะ!
           </span>
           <span class="env-front"></span>
           <span class="env-flap"></span>
@@ -179,8 +184,8 @@
         <!-- ข้อความหลังเปิดซอง -->
         <div id="end-message" class="end-message" hidden>
           <p class="end-big">ตอนนี้แกะซองจดหมายในกล่องได้แล้ว 💌</p>
-          <p class="sub">ในซองมีของวิเศษซ่อนอยู่...<br>คนที่ให้กล่องนี้จะทำตาม<b>คำขอของ Winter 1 ข้อ</b> ✨<br>คิดดีๆ ก่อนขอนะ 😏</p>
-          <p class="end-hbd">สุขสันต์วันเกิดนะ Winter ❄️💙</p>
+          <p class="sub">ในซองมีของวิเศษซ่อนอยู่... คนที่ให้กล่องนี้จะทำตาม<b>คำขอของ Winter 1 ข้อ</b> คิดดีๆ ก่อนขอนะ 😏</p>
+          <p class="end-hbd">สุขสันต์วันเกิดนะ Winter ❄️</p>
         </div>
 
         <button id="end-back" class="link-btn">กลับไปดูอัลบั้ม</button>
@@ -218,7 +223,7 @@
     <!-- ยืนยันรูป -->
     <div id="cam-confirm" class="cam-actions row" hidden>
       <button id="cam-retake" class="btn ghost">ถ่ายใหม่</button>
-      <button id="cam-ok" class="btn">ใช้รูปนี้ ✨</button>
+      <button id="cam-ok" class="btn">ใช้รูปนี้</button>
     </div>
   </div>
 
