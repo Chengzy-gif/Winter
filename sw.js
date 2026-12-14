@@ -12,7 +12,7 @@
    ถ้าแก้ไฟล์แล้วอยากล้างแคชเก่าทั้งหมด: เปลี่ยนเลข VERSION
    ========================================================= */
 
-const VERSION = 'winter-v8';
+const VERSION = 'winter-v9';
 
 // ไฟล์หลักที่โหลดเก็บไว้ตั้งแต่ครั้งแรก
 const SHELL = [
@@ -41,7 +41,7 @@ const SHELL = [
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(VERSION)
-      .then((cache) => cache.addAll(SHELL))
+      .then((cache) => cache.addAll(SHELL.map((u) => new Request(u, { cache: 'reload' }))))
       .then(() => self.skipWaiting())
   );
 });
@@ -66,7 +66,8 @@ self.addEventListener('fetch', (event) => {
   if (!sameOrigin && !isFont) return;        // API เวลาภายนอก ฯลฯ → ปล่อยผ่าน
 
   event.respondWith(
-    fetch(req)
+    // no-cache = ถามเซิร์ฟเวอร์ทุกครั้ง ไม่ใช้สำเนาเก่า 10 นาทีที่ GitHub Pages ให้เบราว์เซอร์เก็บไว้
+    fetch(sameOrigin ? new Request(req, { cache: 'no-cache' }) : req)
       .then((res) => {
         if (res.ok || res.type === 'opaque') {
           const copy = res.clone();
