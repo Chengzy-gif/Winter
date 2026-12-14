@@ -44,7 +44,39 @@ const Camera = (() => {
     el.video.srcObject = stream;
     // กล้องหน้า → กลับด้านภาพให้เหมือนส่องกระจก
     el.video.classList.toggle('mirror', isFrontStream());
-    await el.video.play().catch(() => {});
+    // ไม่ await play() เพราะถ้ากล้องไม่ส่งภาพ มันจะค้างตลอดไป (จอดำ)
+    el.video.play().catch(() => {});
+    // รอภาพแรกจริงๆ ไม่งั้นจะเป็นจอดำที่กดชัตเตอร์ไม่ได้
+    if (!(await waitForFrames(4000))) throw Object.assign(new Error('no-frames'), { name: 'NoFrames' });
+  }
+
+  // รอจนวิดีโอมีขนาด (= กล้องส่งภาพมาแล้ว) ภายในเวลาที่กำหนด
+  function waitForFrames(ms) {
+    const v = el.video;
+    if (v.videoWidth) return Promise.resolve(true);
+    return new Promise((resolve) => {
+      const t0 = Date.now();
+      const tick = () => {
+        if (v.videoWidth) return resolve(true);
+        if (el.root.hidden || Date.now() - t0 > ms) return resolve(false);
+        if (v.paused) v.play().catch(() => {});
+        setTimeout(tick, 150);
+      };
+      tick();
+    });
+  }
+
+  // เปิดผ่านเบราว์เซอร์ในแอปแชต (LINE, IG, FB ...) ซึ่งมักใช้กล้องในหน้าเว็บไม่ได้
+  const IN_APP = /\bLine\/|FBAN|FBAV|FB_IAB|Instagram|Messenger|MicroMessenger|TikTok|musical_ly/i.test(navigator.userAgent);
+
+  // แปลง error ของกล้องเป็นคำแนะนำที่ทำตามได้
+  function explain(e) {
+    const name = (e && e.name) || '';
+    if (IN_APP) return 'ตอนนี้เปิดอยู่ในแอปแชต กล้องเลยเปิดไม่ได้ กด ··· แล้วเลือก "เปิดใน Safari" นะ หรือใช้ปุ่มข้างล่างไปก่อนก็ได้';
+    if (name === 'NotAllowedError' || name === 'SecurityError') return 'ยังไม่ได้อนุญาตให้ใช้กล้อง แตะ "aA" ที่ช่องลิงก์ → ตั้งค่าเว็บไซต์ → กล้อง → อนุญาต แล้วกดปิดเปิดกล้องใหม่ หรือใช้ปุ่มข้างล่างแทนได้เลย';
+    if (name === 'NotReadableError' || name === 'AbortError') return 'กล้องถูกแอปอื่นใช้อยู่ ปิดแอปกล้อง/FaceTime ก่อนแล้วลองใหม่ หรือใช้ปุ่มข้างล่างแทนได้เลย';
+    if (name === 'NoFrames') return 'กล้องเปิดแล้วแต่ภาพไม่ขึ้น ใช้ปุ่มข้างล่างแทนได้เลย';
+    return 'เปิดกล้องในหน้านี้ไม่ได้ ไม่เป็นไร ใช้ปุ่มข้างล่างแทนได้เลย';
   }
 
   function stopStream() {
@@ -113,18 +145,23 @@ const Camera = (() => {
     setMode('confirm');
   }
 
+  let openId = 0; // กันการเปิดกล้องซ้อนกัน (เช่น กดสลับกล้องรัวๆ)
   async function openLive() {
+    const id = ++openId;
     try {
       await startStream();
+      if (id !== openId) { if (el.root.hidden) stopStream(); return; } // ปิดหน้ากล้องไปแล้ว → ปิดกล้องด้วย
       setMode('live');
     } catch (e) {
+      if (id !== openId) { if (el.root.hidden) stopStream(); return; }
       // ไม่ได้รับอนุญาต / ไม่มีกล้อง / เบราว์เซอร์ไม่รองรับ → ใช้ทางสำรอง
       stopStream();
-      setMode('fallback', 'เปิดกล้องในหน้านี้ไม่ได้ ไม่เป็นไร ใช้ปุ่มข้างล่างแทนได้เลย');
+      setMode('fallback', explain(e));
     }
   }
 
   function done(result) {
+    openId++; // ยกเลิกการเปิดกล้องที่ค้างอยู่
     stopStream();
     el.root.hidden = true;
     document.body.classList.remove('cam-open');
