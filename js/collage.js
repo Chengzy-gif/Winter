@@ -2,7 +2,7 @@
    collage.js — ของตกแต่งแบบ "สมุดภาพแปะของ" ที่วาดด้วยโค้ดทั้งหมด
 
    ใน HTML ใส่ attribute ไว้ แล้วไฟล์นี้จะเติมของให้:
-   - data-stk="hamster|hamsterHat|egg|star|..."  สติกเกอร์ (ออกแบบใหม่เอง ไม่มีหน้าตา)
+   - data-stk="hamster|hamsterHat|egg|star|..."  สติกเกอร์ (ออกแบบใหม่เอง)
                                                  ใส่สีเองได้: data-stk="star@#ff5aa8"
    - data-burst="<เลขสุ่ม>" data-fill="#สี"       ดาวระเบิดกระดาษ
    - data-flake="#สี"                            เกล็ดหิมะกระดาษตัด
@@ -45,7 +45,7 @@ const Collage = (() => {
 
   // ---------- สติกเกอร์ ----------
   const OUTLINE = 'stroke="#fff" stroke-width="13" stroke-linejoin="round"';
-  // แฮมสเตอร์กลมๆ ถือเมล็ดทานตะวัน (ไม่มีหน้าตา)
+  // แฮมสเตอร์กลมๆ หน้าตาน่ารัก
   const hamsterBody = `<circle cx="36" cy="32" r="15"/><circle cx="104" cy="32" r="15"/>
     <path d="M70 22C108 22 130 50 130 80C130 112 104 126 70 126C36 126 10 112 10 80C10 50 32 22 70 22Z"/>`;
   const hamster = (hat) => `<svg viewBox="0 0 140 132">
@@ -53,6 +53,11 @@ const Collage = (() => {
     <g fill="#f2b878" stroke="#c98a4a" stroke-width="2.6" stroke-linejoin="round">${hamsterBody}</g>
     <circle cx="36" cy="32" r="8" fill="#f6c7c7"/><circle cx="104" cy="32" r="8" fill="#f6c7c7"/>
     <path d="M70 50C100 50 116 72 116 92C116 114 96 122 70 122C44 122 24 114 24 92C24 72 40 50 70 50Z" fill="#fff4e2"/>
+    <ellipse cx="42" cy="84" rx="9" ry="5.5" fill="#f6a9b8" opacity=".8"/><ellipse cx="98" cy="84" rx="9" ry="5.5" fill="#f6a9b8" opacity=".8"/>
+    <circle cx="53" cy="70" r="6" fill="#3b2a22"/><circle cx="87" cy="70" r="6" fill="#3b2a22"/>
+    <circle cx="55" cy="68" r="2" fill="#fff"/><circle cx="89" cy="68" r="2" fill="#fff"/>
+    <path d="M66 77H74L70 82Z" fill="#e98a9c" stroke="#e98a9c" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M62 86Q66 91 70 86Q74 91 78 86" fill="none" stroke="#3b2a22" stroke-width="2.4" stroke-linecap="round"/>
     <ellipse cx="50" cy="124" rx="11" ry="6" fill="#f6c7c7" stroke="#e0a2a2" stroke-width="1.6"/>
     <ellipse cx="90" cy="124" rx="11" ry="6" fill="#f6c7c7" stroke="#e0a2a2" stroke-width="1.6"/>
     ${hat ? `<path d="M70 2L54 38H86Z" fill="#d6e45a" stroke="#9aab2c" stroke-width="2.4" stroke-linejoin="round"/>
