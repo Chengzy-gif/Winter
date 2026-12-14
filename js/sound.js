@@ -3,7 +3,7 @@
    - เสียงเบาๆ ใสๆ แบบระฆังน้ำแข็ง
    - iPhone: ต้องแตะจอก่อน 1 ครั้งเสียงถึงจะดัง (กฎของ iOS)
    - ถ้าเปิดโหมดเงียบที่ตัวเครื่อง จะไม่มีเสียง (ปกติของ iOS)
-   - ปุ่ม 🔊/🔇 มุมจอ ปิด/เปิดเสียงได้ (จำค่าไว้)
+   - ปุ่มลำโพงมุมจอ ปิด/เปิดเสียงได้ (จำค่าไว้)
    ========================================================= */
 
 const Sound = (() => {
@@ -64,7 +64,7 @@ const Sound = (() => {
 
   // ---------- ปุ่มเปิด/ปิดเสียง ----------
   const btn = document.getElementById('sound-toggle');
-  function paint() { btn.textContent = muted ? '🔇' : '🔊'; btn.setAttribute('aria-label', muted ? 'เปิดเสียง' : 'ปิดเสียง'); }
+  function paint() { btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M4 9h4l5-4v14l-5-4H4z"/>' + (muted ? '<path d="M17 9l5 6M22 9l-5 6"/>' : '<path d="M16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"/>') + '</svg>'; btn.setAttribute('aria-label', muted ? 'เปิดเสียง' : 'ปิดเสียง'); }
   btn.addEventListener('click', () => {
     muted = !muted;
     try { localStorage.setItem('muted', muted ? '1' : '0'); } catch (e) {}

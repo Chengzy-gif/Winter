@@ -120,7 +120,7 @@ const Camera = (() => {
     } catch (e) {
       // ไม่ได้รับอนุญาต / ไม่มีกล้อง / เบราว์เซอร์ไม่รองรับ → ใช้ทางสำรอง
       stopStream();
-      setMode('fallback', 'เปิดกล้องในหน้านี้ไม่ได้ 🥲 ไม่เป็นไร ใช้ปุ่มข้างล่างแทนได้เลย');
+      setMode('fallback', 'เปิดกล้องในหน้านี้ไม่ได้ ไม่เป็นไร ใช้ปุ่มข้างล่างแทนได้เลย');
     }
   }
 
@@ -181,7 +181,7 @@ const Camera = (() => {
         const out = await fileToPhoto(file);
         showConfirm({ ...out, front: false, source });
       } catch (e) {
-        setMode('fallback', 'เปิดรูปนี้ไม่ได้ ลองรูปอื่นนะ 🙏');
+        setMode('fallback', 'เปิดรูปนี้ไม่ได้ ลองรูปอื่นนะ');
       }
     });
   }

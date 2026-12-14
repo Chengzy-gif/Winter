@@ -9,10 +9,8 @@ const Ending = (() => {
   function burst(count) {
     const layer = document.createElement('div');
     layer.className = 'confetti';
-    const shapes = ['❄', '✦', '❅', '✧', '💙'];
     for (let i = 0; i < count; i++) {
       const s = document.createElement('span');
-      s.textContent = shapes[i % shapes.length];
       s.style.left = Math.random() * 100 + '%';
       s.style.fontSize = 14 + Math.random() * 18 + 'px';
       s.style.animationDuration = 2.2 + Math.random() * 1.8 + 's';

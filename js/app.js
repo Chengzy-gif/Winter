@@ -93,7 +93,7 @@ function showLock(forceLock) {
   const [title, text] = teaseFor(n);
   $('tease-title').textContent = title;
   $('tease-text').textContent = text;
-  $('visit-count').textContent = n > 1 ? `แอบมาแล้ว ${n} ครั้ง 👀` : '';
+  $('visit-count').textContent = n > 1 ? `แอบมาแล้ว ${n} ครั้ง` : '';
 
   // ถ้าเวลาในเครื่องเร็วกว่าเวลาจริงมากๆ → แซวเรื่องแอบเลื่อนวันที่
   $('clock-cheat').hidden = TrueTime.deviceSkew() < CONFIG.CHEAT_THRESHOLD_MS;

@@ -50,12 +50,12 @@ const Game = (() => {
       const done = progress.done[q.id];
       const isNext = playable && playable.id === q.id;
 
-      let thumb = `<span class="tile-icon">${done || isNext ? q.icon : '🔒'}</span>`;
+      let thumb = `<span class="tile-icon"><span class="tile-num">${done || isNext ? i + 1 : '?'}</span></span>`;
       if (done) {
         const p = await DB.getPhoto(q.id);
         if (p) { urls.push(p.url); thumb = `<img class="tile-thumb" src="${p.url}" alt="">`; }
       }
-      const status = done ? (progress.skipped[q.id] ? 'ข้ามแล้ว' : 'ผ่านแล้ว ✓') : isNext ? 'เล่นได้เลย!' : 'ยังล็อกอยู่';
+      const status = done ? (progress.skipped[q.id] ? 'ข้ามแล้ว' : 'ผ่านแล้ว') : isNext ? 'เล่นได้เลย!' : 'ยังล็อกอยู่';
       btn.innerHTML = `${thumb}<span class="tile-text"><b>${i + 1}. ${done || isNext ? q.title : '???'}</b><small>${status}</small></span>`;
       btn.classList.toggle('is-done', !!done);
       btn.classList.toggle('is-next', !!isNext);
@@ -67,7 +67,7 @@ const Game = (() => {
         btn.classList.remove('shake');
         void btn.offsetWidth; // รีสตาร์ทแอนิเมชัน
         btn.classList.add('shake');
-        $('list-msg').textContent = 'ถ่ายรูปก่อนหน้าให้เสร็จก่อนน้า 😝';
+        $('list-msg').textContent = 'ถ่ายรูปก่อนหน้าให้เสร็จก่อนน้า';
       });
       li.appendChild(btn);
       list.appendChild(li);
@@ -85,7 +85,7 @@ const Game = (() => {
   async function openQuest(q) {
     current = q;
     const idx = QUESTS.indexOf(q);
-    $('quest-icon').textContent = q.icon;
+    $('quest-icon').textContent = String(idx + 1);
     $('quest-num').textContent = `รูปที่ ${idx + 1} / ${QUESTS.length}`;
     $('quest-title').textContent = q.title;
     $('quest-text').textContent = q.text;
@@ -97,7 +97,7 @@ const Game = (() => {
     if (photo) urls.push(photo.url);
 
     if (progress.done[q.id]) {
-      setResult(progress.skipped[q.id] ? 'ข้ามรูปนี้ไปแล้ว ถ่ายใหม่ได้นะ' : 'รูปนี้ผ่านแล้ว ✓ อยากถ่ายใหม่ก็ได้', 'ok');
+      setResult(progress.skipped[q.id] ? 'ข้ามรูปนี้ไปแล้ว ถ่ายใหม่ได้นะ' : 'รูปนี้ผ่านแล้ว อยากถ่ายใหม่ก็ได้', 'ok');
     }
     updateButtons();
     showScreen('quest');
@@ -126,10 +126,10 @@ const Game = (() => {
     const fails = progress.fails[q.id] || 0;
     const verified = !!q.check;
 
-    $('quest-shoot').textContent = done ? '📸 ถ่ายใหม่' : fails ? '📸 ลองอีกครั้ง' : '📸 ถ่ายเลย';
+    $('quest-shoot').textContent = done ? 'ถ่ายใหม่' : fails ? 'ลองอีกครั้ง' : 'ถ่ายเลย';
     $('quest-shoot').classList.toggle('ghost', done);
     $('quest-next').hidden = !done;
-    $('quest-next').textContent = nextQuest() ? 'รูปต่อไป' : 'ไปดูอัลบั้มกัน 🎉';
+    $('quest-next').textContent = nextQuest() ? 'รูปต่อไป' : 'ไปดูอัลบั้มกัน!';
 
     const hint = $('quest-hint');
     hint.hidden = !(verified && !done && fails >= HINT_AFTER && q.hint);
@@ -141,7 +141,7 @@ const Game = (() => {
 
   async function shoot() {
     const q = current;
-    const photo = await Camera.take({ title: q.icon + ' ' + q.title, facing: q.facing });
+    const photo = await Camera.take({ title: q.title, facing: q.facing });
     if (!photo) return; // กดปิดกล้อง
 
     const wasDone = !!progress.done[q.id];
@@ -186,7 +186,7 @@ const Game = (() => {
     progress.done[q.id] = true;
     progress.skipped[q.id] = true;
     await save();
-    setResult('โอเค ข้ามไปก่อนก็ได้ ไม่ว่ากัน 💙', 'ok');
+    setResult('โอเค ข้ามไปก่อนก็ได้ ไม่ว่ากัน', 'ok');
     updateButtons();
   }
 
@@ -204,7 +204,6 @@ const Game = (() => {
     for (let i = 0; i < 14; i++) {
       const s = document.createElement('span');
       s.className = 'spark';
-      s.textContent = i % 3 ? '✦' : '❄';
       s.style.left = 10 + Math.random() * 80 + '%';
       s.style.top = 20 + Math.random() * 50 + '%';
       s.style.animationDelay = Math.random() * 0.3 + 's';

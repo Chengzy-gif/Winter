@@ -27,9 +27,10 @@
   --ink-soft: #4d6386;   /* ตัวหนังสือรอง */
   --alert: #b8406e;      /* ข้อความแซว/เตือน */
 
-  --f-head: 'Mitr', 'Thonburi', sans-serif;                                  /* หัวข้อ ตัวหนาอ้วน */
-  --f-hand: 'Itim', 'Mitr', 'Thonburi', sans-serif;                          /* ลายมือเขียนโน้ต */
-  --f-body: 'IBM Plex Sans Thai Looped', 'Thonburi', system-ui, sans-serif; /* เนื้อหา */
+  --f-head: 'Pattaya', 'Thonburi', sans-serif;                    /* หัวข้อ ตัวเขียนสะบัด */
+  --f-ui:   'Kodchasan', 'Thonburi', sans-serif;                  /* ปุ่ม/ป้าย ตัวหนาเหลี่ยมๆ เล่นๆ */
+  --f-hand: 'Sriracha', 'Thonburi', sans-serif;                   /* ลายมือเขียนโน้ต */
+  --f-body: 'Kodchasan', 'Thonburi', system-ui, sans-serif;       /* เนื้อหา */
 
   --u: min(calc((100vw - 36px) / 100), 4.6px);
   --text: max(15px, calc(4.4 * var(--u)));
@@ -138,7 +139,7 @@ body {
 .card.center { align-items: center; text-align: center; }
 
 h1, p { margin: 0; }
-h1 { font: 600 calc(7.6 * var(--u)) / 1.25 var(--f-head); color: var(--ink); text-wrap: balance; }
+h1 { font: 400 calc(7.6 * var(--u)) / 1.25 var(--f-head); color: var(--ink); text-wrap: balance; }
 .sub { color: var(--ink-soft); }
 .hand { font-family: var(--f-hand); font-size: max(16px, calc(4.8 * var(--u))); color: var(--ink-soft); }
 
@@ -224,7 +225,7 @@ h1 { font: 600 calc(7.6 * var(--u)) / 1.25 var(--f-head); color: var(--ink); tex
   gap: calc(.5 * var(--u));
   background: var(--winter);
   color: #fff;
-  font: 600 calc(3.4 * var(--u)) / 1 var(--f-head);
+  font: 600 calc(3.4 * var(--u)) / 1 var(--f-ui);
 }
 .stamp-in svg { width: 60%; }
 
@@ -252,7 +253,7 @@ h1 { font: 600 calc(7.6 * var(--u)) / 1.25 var(--f-head); color: var(--ink); tex
   background-color: #fff;
   background-image: var(--grain);
   background-size: 160px;
-  font: 600 calc(7.2 * var(--u)) / 1.15 var(--f-head);
+  font: 400 calc(7.2 * var(--u)) / 1.15 var(--f-head);
   color: var(--ink);
 }
 .title-strip { --r: -2deg; }
@@ -269,7 +270,7 @@ h1 { font: 600 calc(7.6 * var(--u)) / 1.25 var(--f-head); color: var(--ink); tex
   -webkit-mask: var(--bubble) center / 100% 100% no-repeat;
   mask: var(--bubble) center / 100% 100% no-repeat;
   color: #fff;
-  font: 500 max(14px, calc(4.4 * var(--u))) / 1.45 var(--f-head);
+  font: 500 max(14px, calc(4.4 * var(--u))) / 1.45 var(--f-ui);
   text-align: center;
   text-wrap: balance;
 }
@@ -280,7 +281,7 @@ h1 { font: 600 calc(7.6 * var(--u)) / 1.25 var(--f-head); color: var(--ink); tex
   display: inline-block;
   padding: .08em .1em .02em;
   margin-right: -.04em;
-  font-weight: 600;
+  font-weight: 400;
   background-image: var(--grain);
   background-size: 160px;
   box-shadow: 0 calc(.6 * var(--u)) calc(1 * var(--u)) #1a2d4433;
@@ -291,7 +292,7 @@ h1 { font: 600 calc(7.6 * var(--u)) / 1.25 var(--f-head); color: var(--ink); tex
 .btn {
   min-height: 54px;
   padding: calc(3.6 * var(--u)) calc(6 * var(--u));
-  font: 600 max(16px, calc(5 * var(--u))) / 1.25 var(--f-head);
+  font: 600 max(16px, calc(5 * var(--u))) / 1.25 var(--f-ui);
   color: #fff;
   border: 0;
   border-radius: calc(3 * var(--u));
@@ -353,10 +354,10 @@ h1 { font: 600 calc(7.6 * var(--u)) / 1.25 var(--f-head); color: var(--ink); tex
 }
 .days { display: flex; align-items: flex-end; gap: calc(3 * var(--u)); margin: calc(4 * var(--u)) 0 calc(2 * var(--u)); }
 .days .cut { font-size: calc(24 * var(--u)); }
-.days small { padding-bottom: calc(1 * var(--u)); font: 600 calc(7 * var(--u)) var(--f-head); color: var(--ink); }
+.days small { padding-bottom: calc(1 * var(--u)); font: 600 calc(7 * var(--u)) var(--f-ui); color: var(--ink); }
 .clock {
   margin: calc(2 * var(--u)) 0 calc(2.4 * var(--u));
-  font: 500 calc(7 * var(--u)) / 1 var(--f-head);
+  font: 500 calc(7 * var(--u)) / 1 var(--f-ui);
   font-variant-numeric: tabular-nums;
   letter-spacing: .04em;
   color: var(--ink);
@@ -484,7 +485,7 @@ h1 { font: 600 calc(7.6 * var(--u)) / 1.25 var(--f-head); color: var(--ink); tex
   align-self: flex-start;
   min-height: 44px;
   padding: calc(1.6 * var(--u)) calc(4 * var(--u));
-  font: 500 max(15px, calc(4.2 * var(--u))) var(--f-head);
+  font: 500 max(15px, calc(4.2 * var(--u))) var(--f-ui);
   color: var(--ink);
   background: #fff var(--grain);
   background-size: 160px;
@@ -514,12 +515,12 @@ h1 { font: 600 calc(7.6 * var(--u)) / 1.25 var(--f-head); color: var(--ink); tex
   background-image: radial-gradient(circle, #ffffffd9 calc(.8 * var(--u)), transparent calc(1 * var(--u)));
   background-size: calc(4.4 * var(--u)) calc(4.4 * var(--u));
 }
-.quest-icon { font-size: calc(18 * var(--u)); line-height: 1; }
+.quest-icon { font: 400 calc(30 * var(--u)) / 1 var(--f-head); color: var(--winter); text-shadow: calc(.8 * var(--u)) calc(.8 * var(--u)) 0 #fff, calc(1.6 * var(--u)) calc(1.6 * var(--u)) 0 var(--rose); }
 .quest-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 
 .quest-result {
   padding: calc(3 * var(--u)) calc(4.4 * var(--u));
-  font: 500 max(16px, calc(4.8 * var(--u))) / 1.4 var(--f-head);
+  font: 500 max(16px, calc(4.8 * var(--u))) / 1.4 var(--f-ui);
   color: var(--ink);
   background: #f4f8d6 var(--grain);
   background-size: 160px;
@@ -543,12 +544,15 @@ h1 { font: 600 calc(7.6 * var(--u)) / 1.25 var(--f-head); color: var(--ink); tex
 .spark {
   position: absolute;
   z-index: 6;
-  font-size: 22px;
-  color: var(--winter);
+  width: 20px;
+  height: 20px;
+  background: var(--winter);
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
   pointer-events: none;
   animation: spark 1.2s ease-out forwards;
 }
-.spark:nth-child(3n) { color: #f08db0; }
+.spark:nth-child(3n) { background: var(--rose); }
+.spark:nth-child(4n) { background: var(--lime); }
 
 /* ---------- หน้าอัลบั้ม ---------- */
 .album-frame {
@@ -652,7 +656,7 @@ h1 { font: 600 calc(7.6 * var(--u)) / 1.25 var(--f-head); color: var(--ink); tex
 
 .end-message { animation: pop .6s ease both; margin-top: calc(8 * var(--u)); }
 .end-message .pinned { --r: -1deg; }
-.end-big { margin-bottom: calc(3 * var(--u)); font: 600 calc(6.4 * var(--u)) / 1.3 var(--f-head); }
+.end-big { margin-bottom: calc(3 * var(--u)); font: 400 calc(6.4 * var(--u)) / 1.3 var(--f-head); }
 .end-message .sub b { color: var(--ink); }
 .end-hbd { margin-top: calc(3 * var(--u)); font: 400 calc(6 * var(--u)) var(--f-hand); color: var(--winter); }
 
@@ -661,11 +665,21 @@ h1 { font: 600 calc(7.6 * var(--u)) / 1.25 var(--f-head); color: var(--ink); tex
 .confetti span {
   position: absolute;
   top: -40px;
-  color: var(--winter);
+  width: 1em;
+  height: .62em;
+  background: var(--winter);
   animation: fall linear forwards;
 }
-.confetti span:nth-child(3n) { color: #f08db0; }
-.confetti span:nth-child(4n) { color: #b7c63a; }
+/* กระดาษตัดหลายทรง: สี่เหลี่ยม ดาว วงกลม หัวใจเหลี่ยม */
+.confetti span:nth-child(5n+1) { height: 1em; clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); }
+.confetti span:nth-child(5n+2) { height: 1em; border-radius: 50%; }
+.confetti span:nth-child(5n+3) { height: 1em; clip-path: polygon(50% 100%, 0 40%, 0 15%, 25% 0, 50% 18%, 75% 0, 100% 15%, 100% 40%); }
+.confetti span:nth-child(3n) { background: var(--rose); }
+.confetti span:nth-child(4n) { background: var(--lime); }
+.confetti span:nth-child(7n) { background: var(--mint); }
+.tile-num { font: 400 calc(13 * var(--u)) / 1 var(--f-head); color: var(--winter); text-shadow: calc(.6 * var(--u)) calc(.6 * var(--u)) 0 #fff; }
+.is-locked .tile-num { font-family: 'Chonburi', serif; color: var(--ink-soft); }
+.sound-toggle svg { width: 22px; height: 22px; display: block; margin: auto; }
 
 /* ---------- หน้ากล้องเต็มจอ ---------- */
 body.cam-open #app { visibility: hidden; }
@@ -690,7 +704,7 @@ body.cam-open #app { visibility: hidden; }
   padding: calc(env(safe-area-inset-top) + 12px) 16px 24px;
   background: linear-gradient(#1e2f4cc0, transparent);
 }
-.cam-top p { margin: 0; font: 600 20px var(--f-head); }
+.cam-top p { margin: 0; font: 400 20px var(--f-head); }
 .cam-round {
   flex: none;
   width: 52px;

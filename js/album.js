@@ -13,8 +13,10 @@
 
 const Album = (() => {
   const W = 1080, H = 1920;
-  const HEAD = "'Mitr', 'Thonburi', sans-serif";
-  const HAND = "'Itim', 'Mitr', 'Thonburi', sans-serif";
+  const HEAD = "'Pattaya', 'Thonburi', sans-serif";
+  const HAND = "'Sriracha', 'Thonburi', sans-serif";
+  const UI = "'Kodchasan', 'Thonburi', sans-serif";
+  const SERIF = "'Chonburi', serif";
   const CUT = "'Abril Fatface', Georgia, serif";
   const INK = '#26406a';
   const $ = (id) => document.getElementById(id);
@@ -146,8 +148,8 @@ const Album = (() => {
   // ---------- หัวภาพ: Winter ตัวอักษรตัดแปะ + วันที่ ----------
   function drawHeader(ctx) {
     const papers = [
-      ['#3d63a8', '#ffffff', CUT], ['#ffffff', INK, HEAD], ['#f59ab8', INK, CUT],
-      ['#7fdcb4', INK, HEAD], ['#c9de3c', INK, CUT], ['#26406a', '#bcdcf3', HEAD],
+      ['#3d63a8', '#ffffff', CUT], ['#ffffff', INK, HEAD], ['#f59ab8', INK, SERIF],
+      ['#7fdcb4', INK, HAND], ['#c9de3c', INK, CUT], ['#26406a', '#bcdcf3', UI],
     ];
     const rnd = seeded(77);
     const letters = 'Winter'.split('');
@@ -157,7 +159,7 @@ const Album = (() => {
 
     // วัดความกว้างก่อน เพื่อจัดกึ่งกลาง
     const widths = letters.map((ch, i) => {
-      ctx.font = `600 ${size}px ${papers[(i + 2) % papers.length][2]}`;
+      ctx.font = `400 ${size}px ${papers[(i + 2) % papers.length][2]}`;
       return ctx.measureText(ch).width + 34;
     });
     let x = W / 2 - widths.reduce((a, b) => a + b, 0) / 2 + 30;
@@ -173,7 +175,7 @@ const Album = (() => {
       ctx.fillStyle = bg;
       ctx.fillRect(-w / 2, -h / 2, w, h);
       paperShadow(ctx, false);
-      ctx.font = `600 ${size}px ${font}`;
+      ctx.font = `400 ${size}px ${font}`;
       ctx.fillStyle = fg;
       ctx.fillText(ch, 0, h / 2 - 34);
       ctx.restore();
@@ -189,7 +191,7 @@ const Album = (() => {
     ctx.fillStyle = '#ffffff';
     ctx.fill();
     paperShadow(ctx, false);
-    ctx.font = `600 52px ${HEAD}`;
+    ctx.font = `400 56px ${HEAD}`;
     ctx.fillStyle = INK;
     ctx.textBaseline = 'middle';
     ctx.fillText('29.12.2026', 0, 4);
@@ -262,7 +264,7 @@ const Album = (() => {
     ctx.fillText('Happy Birthday', 0, 50, pw - 60);
     ctx.font = `400 34px ${HAND}`;
     ctx.fillStyle = '#d6e45a';
-    ctx.fillText('ครบ 7 รูปแล้ว ❄️', 0, 118);
+    ctx.fillText('ครบ 7 รูปแล้ว', 0, 118);
     ctx.restore();
   }
 
@@ -284,7 +286,8 @@ const Album = (() => {
     // รอฟอนต์โหลดก่อน (ถ้าเน็ตไม่มีก็ใช้ฟอนต์ระบบแทน)
     try {
       await Promise.all([
-        document.fonts.load(`600 40px Mitr`), document.fonts.load(`400 40px Itim`),
+        document.fonts.load(`400 40px Pattaya`), document.fonts.load(`400 40px Sriracha`),
+        document.fonts.load(`600 40px Kodchasan`), document.fonts.load(`400 40px Chonburi`),
         document.fonts.load(`400 40px "Abril Fatface"`),
       ]);
     } catch (e) {}
@@ -313,7 +316,7 @@ const Album = (() => {
       const p = await DB.getPhoto(q.id);
       const img = p ? await loadImage(p.blob) : null;
       if (p) URL.revokeObjectURL(p.url);
-      drawPolaroid(ctx, img, cx, cy, angles[i], `${q.icon} ${q.title}`, tapes[i % tapes.length]);
+      drawPolaroid(ctx, img, cx, cy, angles[i], `${i + 1}. ${q.title}`, tapes[i % tapes.length]);
     }
 
     // สติกเกอร์แปะตามมุม (ไม่บังรูป)
@@ -352,7 +355,7 @@ const Album = (() => {
     const file = new File([pngBlob], 'Winter-29-12-2026.png', { type: 'image/png' });
     if (navigator.canShare && navigator.canShare({ files: [file] })) {
       try {
-        await navigator.share({ files: [file], title: 'Winter ❄️ 29.12.2026' });
+        await navigator.share({ files: [file], title: 'Winter 29.12.2026' });
         return;
       } catch (e) {
         if (e.name === 'AbortError') return; // กดยกเลิกเอง
@@ -364,7 +367,7 @@ const Album = (() => {
     document.body.appendChild(a);
     a.click();
     a.remove();
-    $('album-tip').textContent = 'ถ้ายังไม่ได้รูป กดค้างที่รูปข้างบน แล้วเลือก "เพิ่มไปยังรูปภาพ" ได้เลย 📲';
+    $('album-tip').textContent = 'ถ้ายังไม่ได้รูป กดค้างที่รูปข้างบน แล้วเลือก "เพิ่มไปยังรูปภาพ" ได้เลย';
   }
 
   $('album-save').addEventListener('click', save);

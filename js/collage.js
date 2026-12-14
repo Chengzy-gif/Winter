@@ -137,11 +137,11 @@ const Collage = (() => {
   // ---------- ตัวอักษรตัดแปะ ----------
   const PAPERS = [
     ['#3d63a8', '#ffffff', "'Abril Fatface', Georgia, serif"],
-    ['#ffffff', '#26406a', "'Mitr', sans-serif"],
-    ['#f59ab8', '#26406a', "'Abril Fatface', Georgia, serif"],
-    ['#7fdcb4', '#26406a', "'Mitr', sans-serif"],
+    ['#ffffff', '#26406a', "'Pattaya', sans-serif"],
+    ['#f59ab8', '#26406a', "'Chonburi', serif"],
+    ['#7fdcb4', '#26406a', "'Sriracha', sans-serif"],
     ['#c9de3c', '#26406a', "'Abril Fatface', Georgia, serif"],
-    ['#26406a', '#bcdcf3', "'Mitr', sans-serif"],
+    ['#26406a', '#bcdcf3', "'Kodchasan', sans-serif"],
   ];
   function cutText(el, text, seed = 0, baseDelay = 0) {
     const r = rng(seed + 1);
